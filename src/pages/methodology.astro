@@ -93,13 +93,13 @@ const methodologySchema = {
           </p>
           <div class="p-4 bg-white border border-gray-300 rounded-2xl font-mono text-xs text-emerald-950 font-bold space-y-1.5 shadow-xs">
             <p>Delivered Battery Energy (kWh) = Monthly Distance (km) ÷ EV Efficiency (km/kWh)</p>
-            <p>Grid Energy Draw (kWh) = Delivered Battery Energy ÷ Charging Efficiency Factor (η ≈ 0.88)</p>
+            <p>Grid Energy Draw (kWh) = Delivered Battery Energy ÷ Charging Efficiency Factor (η = 0.90)</p>
             <p>Direct Monthly Charging Cost = Grid Energy Draw (kWh) × Electricity Tariff Rate</p>
             <p>Total Monthly EV Cost = Direct Monthly Charging Cost + EV Monthly Maintenance</p>
             <p>EV Cost Per Kilometer = Total Monthly EV Cost ÷ Monthly Distance</p>
           </div>
           <p class="text-xs text-gray-600 mt-3">
-            <strong>Onboard AC-to-DC Conversion Loss (η):</strong> Level 1 and Level 2 AC home wall chargers typically exhibit an 10% to 15% thermodynamic conversion loss through onboard rectifiers and thermal battery cooling circuits. Our default presets factor this real-world draw into overall consumption.
+            <strong>Onboard AC-to-DC Conversion Loss (η = 0.90):</strong> Level 1 and Level 2 AC home wall chargers exhibit roughly a 10% thermodynamic conversion loss (10%–15% in extreme cold) through onboard rectifiers and battery thermal cooling circuits. Our calculator applies a standard 10% charging loss (`÷ 0.90`) automatically to all EV wall-energy calculations.
           </p>
         </div>
 

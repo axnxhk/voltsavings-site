@@ -5,6 +5,7 @@ import AdBannerResponsive from '../components/ads/AdBannerResponsive.astro';
 import AdNativeBanner from '../components/ads/AdNativeBanner.astro';
 import StateCrossLinks from '../components/StateCrossLinks.astro';
 import AdSkyscrapers from '../components/ads/AdSkyscrapers.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 const pageUrl = 'https://www.evcalculator.online/florida-ev-charging-cost';
 const pageTitle = 'Florida EV Charging Cost Calculator (2026–2027 FPL & Duke Energy Rates)';
@@ -78,6 +79,11 @@ const floridaFaqSchema = {
 >
   <main id="calculator-app" class="w-full py-6 sm:py-8 scroll-mt-20 overflow-x-clip" role="main">
     <AdSkyscrapers>
+      <Breadcrumbs items={[
+        { name: 'Home', url: '/' },
+        { name: 'Florida EV Charging Cost' }
+      ]} />
+
       <!-- Compact State Landing Header -->
       <header class="mb-5 bg-gradient-to-br from-emerald-50/90 via-white to-cyan-50/50 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs">
         <div class="flex flex-wrap items-center gap-2 mb-2.5">

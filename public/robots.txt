@@ -39,4 +39,3 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://www.evcalculator.online/sitemap.xml
-Sitemap: https://www.evcalculator.online/sitemap-index.xml

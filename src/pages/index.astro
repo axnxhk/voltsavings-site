@@ -25,9 +25,9 @@ const calculatorSchema = {
   "description": "Interactive electric vehicle charging cost and fuel savings calculator. Dynamically models home Level 2 charging, off-peak Time-of-Use utility tariffs, and public DC fast charging vs gasoline ($/gal) in the United States and petrol (£/litre & Imperial MPG) in the United Kingdom.",
   "featureList": [
     "US Mode ($ / Miles): Calculate electric charging costs with $/kWh utility tariffs, $/gallon gasoline prices, US EPA MPG, and pre-calibrated vehicle profiles (Tesla Model Y, Model 3, Chevy Equinox EV, Ford F-150 Lightning)",
-    "UK Mode (£ / Miles): Calculate electric charging costs with p/kWh electricity rates (Octopus Intelligent Go 7p/kWh vs Ofgem Price Cap 24.5p/kWh vs 79p/kWh public rapid chargers), £/litre petrol prices, and UK Imperial Gallon conversion (4.54609 L/gal)",
+    "UK Mode (£ / Miles): Calculate electric charging costs with p/kWh electricity rates (Octopus Intelligent Go 6.5p/kWh vs Ofgem Price Cap 26.32p–32.69p/kWh vs 79p/kWh public rapid chargers), £/litre petrol prices, and UK Imperial Gallon conversion (4.54609 L/gal)",
     "Canada Mode (CAD $ / Kilometres): Model Canadian fuel prices ($/L), regional provincial hydro tariffs (Hydro-Québec 8¢/kWh vs BC Hydro 11¢/kWh vs Ontario Ultra-Low Overnight 3¢/kWh), and EV battery consumption in km/kWh",
-    "AC Level 2 Charging Efficiency Loss (configurable 8%–12% inverter loss modeling)",
+    "AC Level 2 Charging Efficiency Loss (10% home charging inverter loss applied automatically: ÷ 0.90)",
     "Compound Multi-Year Retained Cash (1-Month, 1-Year, 3-Year, and 5-Year Break-Even Ownership Projections)",
     "Avoided Tailpipe CO2 Emissions & Tree Environmental Equivalency Calculator",
     "Client-Side Privacy Engine (zero data sent to external servers) with 1-Click Executive PDF Report Export"
@@ -67,7 +67,7 @@ const faqSchema = {
       "name": "How much does it cost per mile (p/mile) to drive an EV in the UK compared to petrol?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "With UK petrol averaging £1.45 per litre (£6.59 per Imperial Gallon), an average 40 Imperial MPG petrol car costs 16.5p per mile. In contrast, an electric car achieving 3.8 miles/kWh charged at home on a smart EV tariff like Octopus Intelligent Go (7p/kWh) costs just 1.8p per mile—an 89% fuel cost saving. On the standard Ofgem energy price cap (24.5p/kWh), an EV costs 6.4p per mile, saving over 61% compared to petrol."
+        "text": "With UK petrol averaging £1.45 per litre (£6.59 per Imperial Gallon), an average 40 Imperial MPG petrol car costs 16.5p per mile. In contrast, an electric car achieving 3.8 miles/kWh charged at home on a smart EV tariff like Octopus Intelligent Go (6.5p/kWh) costs just ~2.1p per mile (including 10% AC charging loss)—an 87% saving vs petrol. Under the Q4 2026 Ofgem cap (26.32p/kWh) and confirmed Jan 2027 cap (32.69p/kWh), home charging costs 8.4p–10.4p/mile, saving 43%–50% vs petrol."
       }
     },
     {
@@ -75,7 +75,7 @@ const faqSchema = {
       "name": "What is the cheapest way to charge an electric vehicle in the UK?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The cheapest method is home charging on a dedicated time-of-use smart EV tariff, such as Octopus Intelligent Go (7p/kWh off-peak window from 11:30 PM to 5:30 AM) or British Gas EV tariff. Fully charging a 60 kWh battery on Octopus Go costs only £4.20. Under the Ofgem standard price cap (24.5p/kWh), the same charge costs £14.70, while motorway public rapid chargers (79p/kWh) cost approximately £47."
+        "text": "The cheapest method is home charging on a dedicated time-of-use smart EV tariff, such as Octopus Intelligent Go (6.5p/kWh off-peak 23:30–05:30) or E.ON Next Drive Smart (6.5p/kWh). Fully charging a 60 kWh battery (66.67 kWh wall draw with 10% AC loss) costs only £4.33. Under the Q4 2026 Ofgem cap (26.32p/kWh) the same charge costs £17.55 (rising to £21.79 under the confirmed Jan 2027 cap at 32.69p/kWh), while motorway rapid chargers (79p/kWh) cost £47.40."
       }
     },
     {
@@ -155,8 +155,8 @@ const faqSchema = {
 ---
 
 <Layout 
-  title="EV vs Petrol & Gas Calculator (2026) - Electric Car Running Cost & Savings (US, UK & Canada) | VoltSavings™"
-  description="Free interactive EV vs petrol & gas calculator (2026). Calculate electric car running costs per mile & km across the US ($/gal), UK (£/L & p/kWh), and Canada ($/L). Compare home charging vs fast chargers and 5-year ROI savings."
+  title="EV vs Petrol & Gas Calculator (2026–2027) | VoltSavings"
+  description="Free interactive EV vs petrol & gas calculator. Compare running costs per mile & km in the US ($/gal), UK (p/kWh) & Canada ($/L) with 10% AC loss & 5-year ROI."
   canonicalUrl="https://www.evcalculator.online/"
   schema={[calculatorSchema, faqSchema]}
 >
@@ -419,11 +419,11 @@ const faqSchema = {
               </div>
               <div>
                 <span class="text-[10px] uppercase font-bold text-gray-500 block">Octopus Go Tariff</span>
-                <span class="text-sm sm:text-base font-black text-emerald-700">7p / kWh</span>
+                <span class="text-sm sm:text-base font-black text-emerald-700">6.5p / kWh</span>
               </div>
               <div>
                 <span class="text-[10px] uppercase font-bold text-gray-500 block">Smart EV Running</span>
-                <span class="text-sm sm:text-base font-black text-emerald-800">1.8p / mile</span>
+                <span class="text-sm sm:text-base font-black text-emerald-800">~2.1p / mile</span>
               </div>
             </div>
 
@@ -440,24 +440,24 @@ const faqSchema = {
                 </p>
                 <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-indigo-200/60 font-bold text-[11px]">
                   <div>Petrol Car (40 UK MPG @ £1.45/L): <span class="text-red-700 font-black block text-xs">16.5p per mile</span></div>
-                  <div>EV on Octopus Go (3.8 mi/kWh @ 7p): <span class="text-emerald-700 font-black block text-xs">1.8p per mile</span></div>
+                  <div>EV on Octopus Go (6.5p, 10% loss): <span class="text-emerald-700 font-black block text-xs">~2.1p per mile</span></div>
                 </div>
                 <p class="text-[11px] text-gray-600 mt-2">
-                  Even on the standard Ofgem energy price cap (24.5p/kWh), an EV costs just <strong>6.4p per mile</strong> — still saving over <strong>61% on running costs</strong>.
+                  Even under the Q4 2026 Ofgem cap (26.32p/kWh) and confirmed <strong>Jan 2027 cap (32.69p/kWh)</strong>, home charging (with 10% AC loss) costs <strong>8.4p–10.4p per mile</strong> — still saving <strong>43%–50% vs petrol</strong>.
                 </p>
               </div>
 
               <!-- Point 2: UK Tariffs: Octopus Go vs Ofgem Cap vs Rapid -->
               <div>
                 <h4 class="text-sm font-black text-gray-950 mb-1 flex items-center gap-1.5">
-                  <i class="fa-solid fa-bolt text-indigo-600"></i> Octopus Intelligent Go (7p) vs Ofgem Price Cap (24.5p) vs Rapid
+                  <i class="fa-solid fa-bolt text-indigo-600"></i> Octopus Intelligent Go (6.5p) vs Ofgem Price Cap (26.32p–32.69p) vs Rapid
                 </h4>
                 <p class="mb-2">
                   Choosing the right domestic tariff is the single highest-impact financial lever for UK EV owners:
                 </p>
                 <ul class="list-disc pl-4 space-y-1 text-[11px] text-gray-600">
-                  <li><strong>Octopus Intelligent Go / British Gas EV:</strong> Provides an ultra-low <strong>7p/kWh</strong> rate overnight (11:30 PM to 5:30 AM). A full 60 kWh battery charge (230+ miles) costs just <strong>£4.20</strong>.</li>
-                  <li><strong>Ofgem Standard Price Cap:</strong> Averages <strong>24.5p/kWh</strong>. A full 60 kWh charge costs <strong>£14.70</strong>.</li>
+                  <li><strong>Octopus Intelligent Go / E.ON Next Drive:</strong> Provides <strong>6.5p/kWh</strong> overnight (23:30–05:30). A full 60 kWh charge (66.67 kWh wall draw) costs just <strong>£4.33</strong>.</li>
+                  <li><strong>Ofgem Standard Price Cap:</strong> Q4 2026 rate is <strong>26.32p/kWh</strong> (£17.55 full charge), rising to confirmed <strong>32.69p/kWh</strong> (£21.79) in Jan–Mar 2027. <a href="/blog/uk-january-2027-energy-price-cap-ev-charging-cost" class="text-indigo-700 font-bold underline">See full Jan 2027 math →</a></li>
                   <li><strong>Motorway Public Rapid Chargers (Gridserve, Ionity, bp pulse):</strong> Average <strong>75p to 85p/kWh (79p avg)</strong>. A 10% to 80% charge costs <strong>£33 to £40</strong> (~20p/mile). Essential for long trips, while 90% of daily commuting is done at home.</li>
                 </ul>
               </div>
@@ -1517,7 +1517,7 @@ const faqSchema = {
           </div>
           <div class="p-6 flex-grow flex flex-col justify-between">
             <p class="text-xs text-gray-700 leading-relaxed mb-4 font-medium">
-              Compare Octopus Intelligent Go (7p/kWh) vs Ofgem Price Cap (24.5p/kWh), motorway rapid chargers (79p/kWh), pence-per-mile petrol math, and UK BiK company car tax.
+              Compare Octopus Intelligent Go (6.5p/kWh) vs Ofgem Price Cap (26.32p–32.69p/kWh), motorway rapid chargers (79p/kWh), pence-per-mile petrol math, and UK BiK tax.
             </p>
             <a href="/blog/ev-charging-cost-uk-2026" class="text-xs font-black text-emerald-600 hover:underline inline-flex items-center gap-1">
               Read Complete UK Guide ?
@@ -1646,7 +1646,7 @@ const faqSchema = {
             <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
           </summary>
           <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 pt-3 border-t border-gray-100 font-medium">
-            An electric car in the UK achieving 3.8 miles/kWh costs approximately 1.8p to 2.0p per mile when charged overnight at home on a smart EV tariff like Intelligent Octopus Go (7.0p/kWh). On the standard Ofgem energy price cap (24.5p–26.3p/kWh), it costs roughly 6.5p to 7.0p per mile. In contrast, an average petrol car achieving 40 Imperial MPG at £1.45/L costs 16.5p per mile—meaning an EV saves between 9.5p and 14.7p on every single mile driven.
+            An electric car in the UK achieving 3.8 miles/kWh costs approximately 1.8p to 2.0p per mile when charged overnight at home on a smart EV tariff like Intelligent Octopus Go (7.0p/kWh). On the Q4 2026 Ofgem price cap (26.32p/kWh) and confirmed Jan 2027 cap (32.69p/kWh), home charging (with 10% AC loss) costs roughly 8.4p to 10.4p per mile. In contrast, an average petrol car achieving 40 Imperial MPG at £1.45/L costs 16.5p per mile—meaning an EV saves between 9.5p and 14.7p on every single mile driven.
           </p>
         </details>
 
@@ -1690,7 +1690,7 @@ const faqSchema = {
             <span class="text-indigo-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
           </summary>
           <p class="text-xs text-gray-700 leading-relaxed mt-3 font-medium">
-            With UK petrol averaging <strong>£1.45 per litre</strong> (£6.59 per Imperial Gallon), an average 40 Imperial MPG petrol car costs <strong>16.5p per mile</strong>. In contrast, an electric car achieving 3.8 miles/kWh charged at home on a smart EV tariff like Octopus Intelligent Go (7p/kWh) costs just <strong>1.8p per mile</strong>—an 89% fuel cost saving. On the standard Ofgem energy price cap (24.5p/kWh), an EV costs <strong>6.4p per mile</strong>, saving over 61% compared to petrol.
+            With UK petrol ranging from <strong>£1.45–£1.62 per litre</strong> (16.5p–18.4p per mile at 40 Imperial MPG), an electric car charged at home on Octopus Intelligent Go (6.5p/kWh) costs just <strong>~2.1p per mile</strong> (including 10% charging loss)—an 87%+ fuel cost saving. Even under the confirmed Jan 2027 Ofgem cap (32.69p/kWh), an EV costs <strong>~10.4p per mile</strong>, saving over 43% compared to petrol.
           </p>
         </details>
 
@@ -1701,7 +1701,7 @@ const faqSchema = {
             <span class="text-indigo-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
           </summary>
           <p class="text-xs text-gray-700 leading-relaxed mt-3 font-medium">
-            The cheapest method is home charging on a dedicated time-of-use smart EV tariff, such as Octopus Intelligent Go (<strong>7p/kWh</strong> off-peak window from 11:30 PM to 5:30 AM) or British Gas EV tariff. Fully charging a 60 kWh battery on Octopus Go costs only <strong>£4.20</strong> (~230 miles range). Under the Ofgem standard price cap (24.5p/kWh), the same charge costs £14.70, while motorway public rapid chargers (79p/kWh) cost approximately £47.
+            The cheapest method is home charging on a dedicated smart EV tariff such as Octopus Intelligent Go (<strong>6.5p/kWh</strong> off-peak 23:30–05:30) or E.ON Next Drive Smart. Fully charging a 60 kWh battery (66.67 kWh wall draw with 10% AC loss) costs only <strong>£4.33</strong>. Under the Q4 2026 Ofgem cap (26.32p/kWh) the same charge costs £17.55 (and £21.79 at Jan 2027 confirmed 32.69p/kWh), while motorway rapid chargers (79p/kWh) cost £47.40.
           </p>
         </details>
 

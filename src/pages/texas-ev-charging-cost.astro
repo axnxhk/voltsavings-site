@@ -5,10 +5,11 @@ import AdBannerResponsive from '../components/ads/AdBannerResponsive.astro';
 import AdNativeBanner from '../components/ads/AdNativeBanner.astro';
 import StateCrossLinks from '../components/StateCrossLinks.astro';
 import AdSkyscrapers from '../components/ads/AdSkyscrapers.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 const pageUrl = 'https://www.evcalculator.online/texas-ev-charging-cost';
 const pageTitle = 'Texas EV Charging Cost Calculator (2026–2027 ERCOT & Free Nights Math)';
-const pageDescription = 'See how much it costs to charge an electric car at home in Texas vs. gas. Compare ~$0.16/kWh Texas average rates and overnight EV plans with real charging loss math.';
+const pageDescription = 'Calculate home EV charging costs in Texas vs. gas. Compare ~$0.16/kWh ERCOT rates and Free Nights EV plans with 10% home charging loss included.';
 
 const texasAppSchema = {
   "@context": "https://schema.org",
@@ -78,6 +79,11 @@ const texasFaqSchema = {
 >
   <main id="calculator-app" class="w-full py-6 sm:py-8 scroll-mt-20 overflow-x-clip" role="main">
     <AdSkyscrapers>
+      <Breadcrumbs items={[
+        { name: 'Home', url: '/' },
+        { name: 'Texas EV Charging Cost' }
+      ]} />
+
       <!-- Compact State Landing Header -->
       <header class="mb-5 bg-gradient-to-br from-emerald-50/90 via-white to-blue-50/50 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs">
         <div class="flex flex-wrap items-center gap-2 mb-2.5">

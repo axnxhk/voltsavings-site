@@ -341,6 +341,7 @@ const {
             </div>
             <input type="number" id="evEfficiency" value="3.8" min="0.1" step="0.1" class="w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-base sm:text-sm text-black focus:outline-none focus:border-emerald-600 font-black min-h-[44px]">
             <p id="txtEvHint" class="text-[11px] text-gray-600 mt-1 font-medium">Standard for selected vehicle</p>
+            <p class="text-[10px] text-emerald-700 font-bold mt-0.5"><i class="fa-solid fa-plug-circle-bolt mr-1"></i>Factors in 10% Level 2 AC charging loss (90% efficiency)</p>
           </div>
 
           <div class="mb-4">
@@ -652,7 +653,7 @@ const {
   }
 
   // Populate Popular EV Models Preset Dropdown
-  function populateEvModels(reg: 'US' | 'GB' | 'GLOBAL') {
+  function populateEvModels(reg: 'US' | 'GB' | 'CA' | 'GLOBAL') {
     if (!evModelPresetSelect) return;
     evModelPresetSelect.innerHTML = '';
 
@@ -675,6 +676,14 @@ const {
         { id: 'uk-leaf', name: 'Nissan Leaf (3.7 mi/kWh | 42 UK MPG)', evEff: 3.7, fuelEff: 42, fMaint: 25, evMaint: 7, hint: 'Nissan Leaf (3.7 mi/kWh vs 42 UK Imperial MPG)' },
         { id: 'uk-id3', name: 'Volkswagen ID.3 (3.8 mi/kWh | 45 UK MPG)', evEff: 3.8, fuelEff: 45, fMaint: 28, evMaint: 8, hint: 'Volkswagen ID.3 (3.8 mi/kWh vs 45 UK Imperial MPG Golf)' },
         { id: 'uk-corsa', name: 'Vauxhall Corsa Electric (4.0 mi/kWh | 48 UK MPG)', evEff: 4.0, fuelEff: 48, fMaint: 24, evMaint: 7, hint: 'Vauxhall Corsa Electric (4.0 mi/kWh vs 48 UK Imperial MPG)' }
+      ];
+    } else if (reg === 'CA') {
+      models = [
+        { id: '', name: '⚡ Select Canadian EV Model Preset...', evEff: 0, fuelEff: 0, fMaint: 40, evMaint: 12, hint: '' },
+        { id: 'ca-tesla-y', name: 'Tesla Model Y (6.1 km/kWh | 11 km/L)', evEff: 6.1, fuelEff: 11, fMaint: 40, evMaint: 12, hint: 'Tesla Model Y AWD (6.1 km/kWh vs 11 km/L SUV)' },
+        { id: 'ca-ioniq5', name: 'Hyundai Ioniq 5 / Kona (5.8 km/kWh | 11.5 km/L)', evEff: 5.8, fuelEff: 11.5, fMaint: 40, evMaint: 12, hint: 'Hyundai Ioniq 5 / Kona EV (5.8 km/kWh vs 11.5 km/L)' },
+        { id: 'ca-equinox', name: 'Chevy Equinox EV (5.5 km/kWh | 10.5 km/L)', evEff: 5.5, fuelEff: 10.5, fMaint: 40, evMaint: 12, hint: 'Chevy Equinox EV AWD (5.5 km/kWh vs 10.5 km/L)' },
+        { id: 'ca-f150', name: 'Ford F-150 Lightning (3.4 km/kWh | 7.5 km/L)', evEff: 3.4, fuelEff: 7.5, fMaint: 55, evMaint: 18, hint: 'Ford F-150 Lightning (3.4 km/kWh vs 7.5 km/L Pickup)' }
       ];
     } else {
       models = [
@@ -722,7 +731,7 @@ const {
   }
 
   // Render Dynamic Electricity Chips
-  function renderElectricityChips(reg: 'US' | 'GB' | 'GLOBAL') {
+  function renderElectricityChips(reg: 'US' | 'GB' | 'CA' | 'GLOBAL') {
     if (!electricityChipsContainer) return;
     electricityChipsContainer.innerHTML = '';
 
@@ -743,9 +752,18 @@ const {
       }
     } else if (reg === 'GB') {
       list = [
-        { label: 'Ofgem Price Cap (24.5p/kWh)', rate: 0.245 },
-        { label: 'Octopus Intelligent Go (7p/kWh)', rate: 0.07 },
+        { label: 'Ofgem Cap Q4 2026 (26.32p/kWh)', rate: 0.2632 },
+        { label: 'Jan 2027 Confirmed (32.69p/kWh)', rate: 0.3269 },
+        { label: 'Octopus Intelligent Go (6.5p/kWh)', rate: 0.065 },
         { label: 'Public Rapid Charger (79p/kWh)', rate: 0.79 }
+      ];
+    } else if (reg === 'CA') {
+      list = [
+        { label: 'Canada Avg ($0.16/kWh)', rate: 0.16 },
+        { label: 'Hydro-Québec ($0.08/kWh)', rate: 0.08 },
+        { label: 'BC Hydro ($0.11/kWh)', rate: 0.11 },
+        { label: 'Ontario ULO ($0.03/kWh)', rate: 0.03 },
+        { label: 'DC Fast ($0.45/kWh)', rate: 0.45 }
       ];
     } else {
       const cData = CURRENCY_DATA[currentCountry as keyof typeof CURRENCY_DATA] || CURRENCY_DATA['PK'];
@@ -840,15 +858,15 @@ const {
       if (currencySelect) currencySelect.value = 'GB';
 
       if (lblFuelPrice) lblFuelPrice.innerText = "Petrol / Diesel Price";
-      if (txtFuelPriceHint) txtFuelPriceHint.innerText = "Price per Litre (£/litre) • UK Avg: £1.45 (1 Imp Gal = 4.546L)";
+      if (txtFuelPriceHint) txtFuelPriceHint.innerText = "Price per Litre (£/litre) • UK Avg: £1.62 (1 Imp Gal = 4.546L)";
       if (lblFuelEfficiency) lblFuelEfficiency.innerText = "Fuel Economy (UK Imperial MPG)";
       if (lblEvEfficiency) lblEvEfficiency.innerText = "EV Efficiency (mi/kWh)";
-      if (txtElectricityHint) txtElectricityHint.innerText = "Electricity Tariff per kWh (£/kWh) • Ofgem: 24.5p";
+      if (txtElectricityHint) txtElectricityHint.innerText = "Electricity Tariff per kWh (£/kWh) • Ofgem Q4: 26.32p (Jan 27: 32.69p)";
       if (lblEvModelSelect) lblEvModelSelect.innerText = "Popular UK EV Models Dropdown:";
       if (lblElectricityChips) lblElectricityChips.innerText = "Popular UK Electricity Tariffs:";
 
-      fuelPrice.value = "1.45";
-      electricityRate.value = "0.245";
+      fuelPrice.value = "1.62";
+      electricityRate.value = "0.2632";
       fuelMaint.value = "28";
       evMaint.value = "8";
       dailyDistance.value = "30";
@@ -857,6 +875,34 @@ const {
       populateEvModels('GB');
       renderElectricityChips('GB');
       updateCurrencySymbols('£');
+
+    } else if (region === 'CA') {
+      if (activeRegionBadge) activeRegionBadge.innerText = "🇨🇦 Canada Mode (CAD $ / km)";
+      currentCountry = 'CA';
+      currentSymbol = '$';
+      currentCurrencyCode = 'CAD';
+      isMetric = true;
+
+      if (currencySelect) currencySelect.value = 'CA';
+
+      if (lblFuelPrice) lblFuelPrice.innerText = "Gasoline Price (CAD $/L)";
+      if (txtFuelPriceHint) txtFuelPriceHint.innerText = "Price per Litre (CAD $/L) • Canada Avg: $1.65";
+      if (lblFuelEfficiency) lblFuelEfficiency.innerText = "Fuel Economy (km/L)";
+      if (lblEvEfficiency) lblEvEfficiency.innerText = "EV Efficiency (km/kWh)";
+      if (txtElectricityHint) txtElectricityHint.innerText = "Hydro Rate per kWh (CAD $/kWh) • Canada Avg: $0.16";
+      if (lblEvModelSelect) lblEvModelSelect.innerText = "Popular Canadian EV Models Dropdown:";
+      if (lblElectricityChips) lblElectricityChips.innerText = "Popular Canadian Hydro Rates:";
+
+      fuelPrice.value = "1.65";
+      electricityRate.value = "0.16";
+      fuelMaint.value = "40";
+      evMaint.value = "12";
+      dailyDistance.value = "40";
+
+      updateUnitButtons(true);
+      populateEvModels('CA');
+      renderElectricityChips('CA');
+      updateCurrencySymbols('$');
 
     } else {
       // GLOBAL / Custom Mode
@@ -1078,6 +1124,10 @@ const {
       setRegion('GB');
       return;
     }
+    if (countryKey === 'CA') {
+      setRegion('CA');
+      return;
+    }
     activeRegion = 'GLOBAL';
     setRegion('GLOBAL');
   }
@@ -1097,6 +1147,9 @@ const {
     } else if (activeRegion === 'GB') {
       dailyDistance.value = "30";
       setRegion('GB');
+    } else if (activeRegion === 'CA') {
+      dailyDistance.value = "40";
+      setRegion('CA');
     } else {
       dailyDistance.value = "35";
       setRegion('GLOBAL');
@@ -1138,72 +1191,74 @@ const {
     el?.addEventListener('input', calculate);
   });
 
-  function fmt(val: number): string {
-    return currentSymbol + " " + Math.round(val).toLocaleString();
+  const AC_CHARGING_EFFICIENCY = 0.90; // 10% Level 2 AC home charging loss
+
+  function parseNonNeg(el: HTMLInputElement | null, emptyFallback = 0, maxVal?: number): number {
+    if (!el) return emptyFallback;
+    const rawStr = el.value.trim();
+    if (rawStr === '') return emptyFallback;
+    const parsed = Number(rawStr);
+    if (!Number.isFinite(parsed)) return emptyFallback;
+    const clamped = Math.max(0, parsed);
+    return maxVal !== undefined ? Math.min(maxVal, clamped) : clamped;
   }
 
-  // Core Calculation Function with Precise US & UK Imperial Gallon Math
-  function calculate() {
-    const dist = parseFloat(dailyDistance?.value) || 0;
-    selectedDays = parseFloat(customDays?.value) || 26;
-    const fEff = parseFloat(fuelEfficiency?.value) || 1;
-    const fPrice = parseFloat(fuelPrice?.value) || 0;
-    const eEff = parseFloat(evEfficiency?.value) || 1;
-    const eRate = parseFloat(electricityRate?.value) || 0;
-    const fMaintCost = parseFloat(fuelMaint?.value) || 0;
-    const eMaintCost = parseFloat(evMaint?.value) || 0;
+  function fmt(val: number): string {
+    const safe = Number.isFinite(val) ? Math.max(0, val) : 0;
+    return currentSymbol + " " + Math.round(safe).toLocaleString();
+  }
 
-    const monthlyDistance = dist * selectedDays;
+  // Shared Pure Calculation Engine (Used by both Live UI & Executive PDF Report)
+  function computeMetrics() {
+    const dist = parseNonNeg(dailyDistance, 0);
+    const days = parseNonNeg(customDays, 26, 31);
+    selectedDays = days;
+    const fEff = parseNonNeg(fuelEfficiency, 0);
+    const fPrice = parseNonNeg(fuelPrice, 0);
+    const eEff = parseNonNeg(evEfficiency, 0);
+    const eRate = parseNonNeg(electricityRate, 0);
+    const fMaintCost = parseNonNeg(fuelMaint, 0);
+    const eMaintCost = parseNonNeg(evMaint, 0);
 
-    let monthlyFuelCost = 0;
+    const monthlyDistance = dist * days;
+
+    let monthlyFuelCost = fMaintCost;
     let fuelCostPerUnit = 0;
     let monthlyFuelVolume = 0;
 
     if (activeRegion === 'GB') {
-      // UK IMPERIAL GALLON MATH:
-      // UK fuel is sold at pumps in £ per Litre (fPrice).
-      // Car efficiency is measured in UK Imperial MPG (fEff).
-      // 1 UK Imperial Gallon = 4.54609 Litres.
-      // Price per Imperial Gallon = fPrice * 4.54609
-      // Fuel cost per mile (£) = (fPrice * 4.54609) / fEff
-      // Total monthly fuel cost (£) = (monthlyDistance / fEff) * (fPrice * 4.54609) + fMaintCost
+      // UK Imperial Gallon = 4.54609 Litres
       const pricePerImpGal = fPrice * 4.54609;
       const monthlyImpGallons = fEff > 0 ? (monthlyDistance / fEff) : 0;
-      monthlyFuelVolume = monthlyImpGallons * 4.54609; // In litres for CO2
+      monthlyFuelVolume = monthlyImpGallons * 4.54609; // Litres for CO2
       monthlyFuelCost = (monthlyImpGallons * pricePerImpGal) + fMaintCost;
-      fuelCostPerUnit = fEff > 0 ? (pricePerImpGal / fEff) : 0; // Cost per mile (£)
+      fuelCostPerUnit = fEff > 0 ? (pricePerImpGal / fEff) : 0; // GBP/mi
     } else if (activeRegion === 'US' || !isMetric) {
-      // US GALLON MATH:
-      // US gas is sold in $ per US Gallon (fPrice).
-      // Car efficiency is measured in US MPG (fEff).
-      // Monthly US Gallons = monthlyDistance / fEff
-      // Fuel cost per mile ($) = fPrice / fEff
-      // Total monthly fuel cost ($) = (monthlyDistance / fEff) * fPrice + fMaintCost
+      // US Gallon
       const monthlyUsGallons = fEff > 0 ? (monthlyDistance / fEff) : 0;
-      monthlyFuelVolume = monthlyUsGallons; // In US gallons for CO2
+      monthlyFuelVolume = monthlyUsGallons; // US Gallons for CO2
       monthlyFuelCost = (monthlyUsGallons * fPrice) + fMaintCost;
-      fuelCostPerUnit = fEff > 0 ? (fPrice / fEff) : 0; // Cost per mile ($)
+      fuelCostPerUnit = fEff > 0 ? (fPrice / fEff) : 0; // USD/mi
     } else {
-      // METRIC (km & Litre) MATH:
+      // Metric (km & Litre — e.g. Canada, EU, Global)
       const monthlyLiters = fEff > 0 ? (monthlyDistance / fEff) : 0;
       monthlyFuelVolume = monthlyLiters;
       monthlyFuelCost = (monthlyLiters * fPrice) + fMaintCost;
-      fuelCostPerUnit = fEff > 0 ? (fPrice / fEff) : 0; // Cost per km
+      fuelCostPerUnit = fEff > 0 ? (fPrice / fEff) : 0; // Currency/km
     }
 
     const fuelCostYearly = monthlyFuelCost * 12;
 
-    // EV Energy Math (Both US & UK use mi/kWh, metric uses km/kWh)
-    const monthlyEvKwh = eEff > 0 ? (monthlyDistance / eEff) : 0;
+    // EV Energy Math with 10% AC Charging Loss (Grid Draw = Usable kWh / 0.90)
+    const monthlyEvKwh = eEff > 0 ? ((monthlyDistance / eEff) / AC_CHARGING_EFFICIENCY) : 0;
     const evCostMonthly = (monthlyEvKwh * eRate) + eMaintCost;
     const evCostYearly = evCostMonthly * 12;
-    const evCostPerUnit = eEff > 0 ? (eRate / eEff) : 0; // Cost per mile/km
+    const evCostPerUnit = eEff > 0 ? ((eRate / eEff) / AC_CHARGING_EFFICIENCY) : 0;
 
     const annualSavings = Math.max(0, fuelCostYearly - evCostYearly);
     const monthlySavings = Math.max(0, monthlyFuelCost - evCostMonthly);
     const pctSavings = fuelCostYearly > 0 ? Math.round((annualSavings / fuelCostYearly) * 100) : 0;
 
-    // Environmental Impact Calculation
     let annualFuelCo2 = 0;
     if (activeRegion === 'GB') {
       annualFuelCo2 = monthlyFuelVolume * 12 * 2.31; // 2.31 kg CO2/Litre
@@ -1212,14 +1267,27 @@ const {
     } else {
       annualFuelCo2 = monthlyFuelVolume * 12 * 2.31;
     }
-    const annualEvCo2 = (monthlyEvKwh * 12 * 0.45); // Average grid ~0.45 kg CO2/kWh
+    const annualEvCo2 = monthlyEvKwh * 12 * 0.45;
     const annualCo2SavedKg = Math.max(0, Math.round(annualFuelCo2 - annualEvCo2));
-    const treeEquivalent = Math.max(1, Math.round(annualCo2SavedKg / 21));
+    const treeEquivalent = annualCo2SavedKg > 0 ? Math.max(1, Math.round(annualCo2SavedKg / 21)) : 0;
+
+    return {
+      dist, days, monthlyDistance, fEff, fPrice, eEff, eRate, fMaintCost, eMaintCost,
+      monthlyFuelCost, fuelCostYearly, fuelCostPerUnit,
+      evCostMonthly, evCostYearly, evCostPerUnit,
+      annualSavings, monthlySavings, pctSavings,
+      annualCo2SavedKg, treeEquivalent
+    };
+  }
+
+  // Core Calculation Function with Precise US, UK & Canada Math
+  function calculate() {
+    const m = computeMetrics();
 
     // Update Distance Display
     const uUnit = (activeRegion === 'US' || activeRegion === 'GB' || !isMetric) ? 'mi' : 'km';
     if (distanceDisplay) {
-      distanceDisplay.innerText = dist + " " + uUnit;
+      distanceDisplay.innerText = m.dist + " " + uUnit;
     }
 
     // Update Hero Results
@@ -1228,10 +1296,10 @@ const {
     const savingPct = document.getElementById('savingPercentage');
     const mobSavings = document.getElementById('mobileSavingsText');
 
-    if (annualTxt) annualTxt.innerText = fmt(annualSavings);
-    if (monthlyTxt) monthlyTxt.innerText = fmt(monthlySavings);
-    if (mobSavings) mobSavings.innerText = fmt(annualSavings) + " / yr";
-    if (savingPct) savingPct.innerText = "Save ~" + pctSavings + "%";
+    if (annualTxt) annualTxt.innerText = fmt(m.annualSavings);
+    if (monthlyTxt) monthlyTxt.innerText = fmt(m.monthlySavings);
+    if (mobSavings) mobSavings.innerText = fmt(m.annualSavings) + " / yr";
+    if (savingPct) savingPct.innerText = "Save ~" + m.pctSavings + "%";
 
     // Visual Cost Comparison Gauge with Pence / Cents per Mile
     const gaugePetrolTxt = document.getElementById('gaugePetrolText');
@@ -1243,30 +1311,30 @@ const {
     let evRateBadge = "";
 
     if (activeRegion === 'GB') {
-      fuelRateBadge = ` (${(fuelCostPerUnit * 100).toFixed(1)}p/mi)`;
-      evRateBadge = ` (${(evCostPerUnit * 100).toFixed(1)}p/mi)`;
+      fuelRateBadge = ` (${(m.fuelCostPerUnit * 100).toFixed(1)}p/mi)`;
+      evRateBadge = ` (${(m.evCostPerUnit * 100).toFixed(1)}p/mi)`;
     } else if (activeRegion === 'US' || !isMetric) {
-      fuelRateBadge = ` (${(fuelCostPerUnit * 100).toFixed(1)}¢/mi)`;
-      evRateBadge = ` (${(evCostPerUnit * 100).toFixed(1)}¢/mi)`;
+      fuelRateBadge = ` (${(m.fuelCostPerUnit * 100).toFixed(1)}¢/mi)`;
+      evRateBadge = ` (${(m.evCostPerUnit * 100).toFixed(1)}¢/mi)`;
     } else {
-      fuelRateBadge = ` (${currentSymbol}${fuelCostPerUnit.toFixed(2)}/km)`;
-      evRateBadge = ` (${currentSymbol}${evCostPerUnit.toFixed(2)}/km)`;
+      fuelRateBadge = ` (${currentSymbol}${m.fuelCostPerUnit.toFixed(2)}/km)`;
+      evRateBadge = ` (${currentSymbol}${m.evCostPerUnit.toFixed(2)}/km)`;
     }
 
-    if (gaugePetrolTxt) gaugePetrolTxt.innerText = fmt(monthlyFuelCost) + " / mo" + fuelRateBadge;
-    if (gaugeEvTxt) gaugeEvTxt.innerText = fmt(evCostMonthly) + " / mo" + evRateBadge;
-    if (gaugeNetTxt) gaugeNetTxt.innerText = "+ " + fmt(monthlySavings) + " / mo";
+    if (gaugePetrolTxt) gaugePetrolTxt.innerText = fmt(m.monthlyFuelCost) + " / mo" + fuelRateBadge;
+    if (gaugeEvTxt) gaugeEvTxt.innerText = fmt(m.evCostMonthly) + " / mo" + evRateBadge;
+    if (gaugeNetTxt) gaugeNetTxt.innerText = "+ " + fmt(m.monthlySavings) + " / mo";
 
     if (gaugeEvBar) {
-      const evBarWidth = monthlyFuelCost > 0 ? Math.min(100, Math.max(8, (evCostMonthly / monthlyFuelCost) * 100)) : 10;
+      const evBarWidth = m.monthlyFuelCost > 0 ? Math.min(100, Math.max(8, (m.evCostMonthly / m.monthlyFuelCost) * 100)) : 10;
       gaugeEvBar.style.width = evBarWidth + "%";
     }
 
     // Update Environmental Impact
     const co2El = document.getElementById('co2SavedText');
     const treeEl = document.getElementById('treeEquivalentText');
-    if (co2El) co2El.innerText = annualCo2SavedKg > 1000 ? `~${(annualCo2SavedKg / 1000).toFixed(1)} Tonnes` : `~${annualCo2SavedKg} kg`;
-    if (treeEl) treeEl.innerText = `~${treeEquivalent} Trees`;
+    if (co2El) co2El.innerText = m.annualCo2SavedKg > 1000 ? `~${(m.annualCo2SavedKg / 1000).toFixed(1)} Tonnes` : `~${m.annualCo2SavedKg} kg`;
+    if (treeEl) treeEl.innerText = `~${m.treeEquivalent} Trees`;
 
     // Update Multi-Year ROI Matrix Table
     const setEl = (id: string, text: string) => {
@@ -1274,21 +1342,21 @@ const {
       if (el) el.innerText = text;
     };
 
-    setEl('tblFuel1M', fmt(monthlyFuelCost));
-    setEl('tblEv1M', fmt(evCostMonthly));
-    setEl('tblSave1M', fmt(monthlySavings));
+    setEl('tblFuel1M', fmt(m.monthlyFuelCost));
+    setEl('tblEv1M', fmt(m.evCostMonthly));
+    setEl('tblSave1M', fmt(m.monthlySavings));
 
-    setEl('tblFuel1Y', fmt(fuelCostYearly));
-    setEl('tblEv1Y', fmt(evCostYearly));
-    setEl('tblSave1Y', fmt(annualSavings));
+    setEl('tblFuel1Y', fmt(m.fuelCostYearly));
+    setEl('tblEv1Y', fmt(m.evCostYearly));
+    setEl('tblSave1Y', fmt(m.annualSavings));
 
-    setEl('tblFuel3Y', fmt(fuelCostYearly * 3));
-    setEl('tblEv3Y', fmt(evCostYearly * 3));
-    setEl('tblSave3Y', fmt(annualSavings * 3));
+    setEl('tblFuel3Y', fmt(m.fuelCostYearly * 3));
+    setEl('tblEv3Y', fmt(m.evCostYearly * 3));
+    setEl('tblSave3Y', fmt(m.annualSavings * 3));
 
-    setEl('tblFuel5Y', fmt(fuelCostYearly * 5));
-    setEl('tblEv5Y', fmt(evCostYearly * 5));
-    setEl('tblSave5Y', fmt(annualSavings * 5));
+    setEl('tblFuel5Y', fmt(m.fuelCostYearly * 5));
+    setEl('tblEv5Y', fmt(m.evCostYearly * 5));
+    setEl('tblSave5Y', fmt(m.annualSavings * 5));
 
     // Keep Executive Print Report In Sync
     updateExecutiveReport();
@@ -1297,61 +1365,7 @@ const {
   // Populate Executive Document Print Template
   function updateExecutiveReport() {
     try {
-      const dist = parseFloat(dailyDistance?.value) || 0;
-      selectedDays = parseFloat(customDays?.value) || 26;
-      const fEff = parseFloat(fuelEfficiency?.value) || 1;
-      const fPrice = parseFloat(fuelPrice?.value) || 0;
-      const eEff = parseFloat(evEfficiency?.value) || 1;
-      const eRate = parseFloat(electricityRate?.value) || 0;
-      const fMaintCost = parseFloat(fuelMaint?.value) || 0;
-      const eMaintCost = parseFloat(evMaint?.value) || 0;
-
-      const monthlyDistance = dist * selectedDays;
-
-      let monthlyFuelCost = 0;
-      let monthlyFuelVolume = 0;
-      let fuelCostPerUnit = 0;
-
-      if (activeRegion === 'GB') {
-        const pricePerImpGal = fPrice * 4.54609;
-        const monthlyImpGallons = fEff > 0 ? (monthlyDistance / fEff) : 0;
-        monthlyFuelVolume = monthlyImpGallons * 4.54609;
-        monthlyFuelCost = (monthlyImpGallons * pricePerImpGal) + fMaintCost;
-        fuelCostPerUnit = fEff > 0 ? (pricePerImpGal / fEff) : 0;
-      } else if (activeRegion === 'US' || !isMetric) {
-        const monthlyUsGallons = fEff > 0 ? (monthlyDistance / fEff) : 0;
-        monthlyFuelVolume = monthlyUsGallons;
-        monthlyFuelCost = (monthlyUsGallons * fPrice) + fMaintCost;
-        fuelCostPerUnit = fEff > 0 ? (fPrice / fEff) : 0;
-      } else {
-        const monthlyLiters = fEff > 0 ? (monthlyDistance / fEff) : 0;
-        monthlyFuelVolume = monthlyLiters;
-        monthlyFuelCost = (monthlyLiters * fPrice) + fMaintCost;
-        fuelCostPerUnit = fEff > 0 ? (fPrice / fEff) : 0;
-      }
-
-      const fuelCostYearly = monthlyFuelCost * 12;
-
-      const monthlyEvKwh = eEff > 0 ? (monthlyDistance / eEff) : 0;
-      const evCostMonthly = (monthlyEvKwh * eRate) + eMaintCost;
-      const evCostYearly = evCostMonthly * 12;
-      const evCostPerUnit = eEff > 0 ? (eRate / eEff) : 0;
-
-      const annualSavings = Math.max(0, fuelCostYearly - evCostYearly);
-      const monthlySavings = Math.max(0, monthlyFuelCost - evCostMonthly);
-      const pctSavings = fuelCostYearly > 0 ? Math.round((annualSavings / fuelCostYearly) * 100) : 0;
-
-      let annualFuelCo2 = 0;
-      if (activeRegion === 'GB') {
-        annualFuelCo2 = monthlyFuelVolume * 12 * 2.31;
-      } else if (activeRegion === 'US' || !isMetric) {
-        annualFuelCo2 = monthlyFuelVolume * 12 * 8.89;
-      } else {
-        annualFuelCo2 = monthlyFuelVolume * 12 * 2.31;
-      }
-      const annualEvCo2 = (monthlyEvKwh * 12 * 0.45);
-      const annualCo2SavedKg = Math.max(0, Math.round(annualFuelCo2 - annualEvCo2));
-      const treeEquivalent = Math.max(1, Math.round(annualCo2SavedKg / 21));
+      const m = computeMetrics();
 
       const uUnit = (activeRegion === 'US' || activeRegion === 'GB' || !isMetric) ? 'mi' : 'km';
       let effUnit = "km/L";
@@ -1360,7 +1374,7 @@ const {
 
       if (activeRegion === 'GB') {
         effUnit = "UK Imperial MPG";
-        vUnit = "Litre (£1.45/L = £6.59/Imp Gal)";
+        vUnit = "Litre (1 Imp Gal = 4.546L)";
         evEffUnit = "mi/kWh";
       } else if (activeRegion === 'US' || !isMetric) {
         effUnit = "US MPG";
@@ -1378,44 +1392,44 @@ const {
       };
 
       setT('repDate', new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
-      setT('repCommute', `${dist} ${uUnit} / day`);
-      setT('repMonthlyDist', `${monthlyDistance.toLocaleString()} ${uUnit} / mo (${selectedDays} days)`);
+      setT('repCommute', `${m.dist} ${uUnit} / day`);
+      setT('repMonthlyDist', `${m.monthlyDistance.toLocaleString()} ${uUnit} / mo (${m.days} days)`);
       setT('repPreset', `${activeRegion} Market (${activePreset.toUpperCase()})`);
       setT('repCurrency', `Currency: ${currentCurrencyCode || 'USD'} (${currentSymbol || '$'})`);
-      setT('repFuelEff', `${fEff} ${effUnit}`);
-      setT('repFuelPrice', `Rate: ${currentSymbol}${fPrice}/${vUnit} | Maint: ${currentSymbol}${fMaintCost}/mo`);
-      setT('repEvEff', `${eEff} ${evEffUnit}`);
-      setT('repPowerRate', `Rate: ${currentSymbol}${eRate}/kWh | Maint: ${currentSymbol}${eMaintCost}/mo`);
+      setT('repFuelEff', `${m.fEff} ${effUnit}`);
+      setT('repFuelPrice', `Rate: ${currentSymbol}${m.fPrice}/${vUnit} | Maint: ${currentSymbol}${m.fMaintCost}/mo`);
+      setT('repEvEff', `${m.eEff} ${evEffUnit} (10% AC loss)`);
+      setT('repPowerRate', `Rate: ${currentSymbol}${m.eRate}/kWh | Maint: ${currentSymbol}${m.eMaintCost}/mo`);
 
-      setT('repFuelMo', fmt(monthlyFuelCost));
-      setT('repFuelKm', activeRegion === 'GB' ? `${(fuelCostPerUnit * 100).toFixed(1)}p per ${uUnit}` : `${currentSymbol}${fuelCostPerUnit.toFixed(2)} per ${uUnit}`);
-      setT('repEvMo', fmt(evCostMonthly));
-      setT('repEvKm', activeRegion === 'GB' ? `${(evCostPerUnit * 100).toFixed(1)}p per ${uUnit}` : `${currentSymbol}${evCostPerUnit.toFixed(2)} per ${uUnit}`);
-      setT('repSaveMo', `+ ${fmt(monthlySavings)}`);
-      setT('repPctSave', `~${pctSavings}% COST REDUCTION`);
+      setT('repFuelMo', fmt(m.monthlyFuelCost));
+      setT('repFuelKm', activeRegion === 'GB' ? `${(m.fuelCostPerUnit * 100).toFixed(1)}p per ${uUnit}` : `${currentSymbol}${m.fuelCostPerUnit.toFixed(2)} per ${uUnit}`);
+      setT('repEvMo', fmt(m.evCostMonthly));
+      setT('repEvKm', activeRegion === 'GB' ? `${(m.evCostPerUnit * 100).toFixed(1)}p per ${uUnit}` : `${currentSymbol}${m.evCostPerUnit.toFixed(2)} per ${uUnit}`);
+      setT('repSaveMo', `+ ${fmt(m.monthlySavings)}`);
+      setT('repPctSave', `~${m.pctSavings}% COST REDUCTION`);
 
-      setT('repTblFuel1M', fmt(monthlyFuelCost));
-      setT('repTblEv1M', fmt(evCostMonthly));
-      setT('repTblSave1M', `+ ${fmt(monthlySavings)}`);
-      setT('repTblCo21M', `~${Math.round(annualCo2SavedKg / 12)} kg CO₂`);
+      setT('repTblFuel1M', fmt(m.monthlyFuelCost));
+      setT('repTblEv1M', fmt(m.evCostMonthly));
+      setT('repTblSave1M', `+ ${fmt(m.monthlySavings)}`);
+      setT('repTblCo21M', `~${Math.round(m.annualCo2SavedKg / 12)} kg CO₂`);
 
-      setT('repTblFuel1Y', fmt(fuelCostYearly));
-      setT('repTblEv1Y', fmt(evCostYearly));
-      setT('repTblSave1Y', `+ ${fmt(annualSavings)}`);
-      setT('repTblCo21Y', annualCo2SavedKg > 1000 ? `~${(annualCo2SavedKg / 1000).toFixed(1)} Tonnes CO₂` : `~${annualCo2SavedKg} kg CO₂`);
+      setT('repTblFuel1Y', fmt(m.fuelCostYearly));
+      setT('repTblEv1Y', fmt(m.evCostYearly));
+      setT('repTblSave1Y', `+ ${fmt(m.annualSavings)}`);
+      setT('repTblCo21Y', m.annualCo2SavedKg > 1000 ? `~${(m.annualCo2SavedKg / 1000).toFixed(1)} Tonnes CO₂` : `~${m.annualCo2SavedKg} kg CO₂`);
 
-      setT('repTblFuel3Y', fmt(fuelCostYearly * 3));
-      setT('repTblEv3Y', fmt(evCostYearly * 3));
-      setT('repTblSave3Y', `+ ${fmt(annualSavings * 3)}`);
-      setT('repTblCo23Y', `~${((annualCo2SavedKg * 3) / 1000).toFixed(1)} Tonnes CO₂`);
+      setT('repTblFuel3Y', fmt(m.fuelCostYearly * 3));
+      setT('repTblEv3Y', fmt(m.evCostYearly * 3));
+      setT('repTblSave3Y', `+ ${fmt(m.annualSavings * 3)}`);
+      setT('repTblCo23Y', `~${((m.annualCo2SavedKg * 3) / 1000).toFixed(1)} Tonnes CO₂`);
 
-      setT('repTblFuel5Y', fmt(fuelCostYearly * 5));
-      setT('repTblEv5Y', fmt(evCostYearly * 5));
-      setT('repTblSave5Y', `+ ${fmt(annualSavings * 5)}`);
-      setT('repTblCo25Y', `~${((annualCo2SavedKg * 5) / 1000).toFixed(1)} Tonnes CO₂`);
+      setT('repTblFuel5Y', fmt(m.fuelCostYearly * 5));
+      setT('repTblEv5Y', fmt(m.evCostYearly * 5));
+      setT('repTblSave5Y', `+ ${fmt(m.annualSavings * 5)}`);
+      setT('repTblCo25Y', `~${((m.annualCo2SavedKg * 5) / 1000).toFixed(1)} Tonnes CO₂`);
 
-      const co2Str = annualCo2SavedKg > 1000 ? `~${(annualCo2SavedKg / 1000).toFixed(1)} Tonnes` : `~${annualCo2SavedKg} kg`;
-      setT('repCo2Desc', `Avoiding fuel combustion eliminates approximately ${co2Str} of tailpipe CO₂ annually, equivalent to the atmospheric carbon absorption of ~${treeEquivalent} mature trees.`);
+      const co2Str = m.annualCo2SavedKg > 1000 ? `~${(m.annualCo2SavedKg / 1000).toFixed(1)} Tonnes` : `~${m.annualCo2SavedKg} kg`;
+      setT('repCo2Desc', `Avoiding fuel combustion eliminates approximately ${co2Str} of tailpipe CO₂ annually, equivalent to the atmospheric carbon absorption of ~${m.treeEquivalent} mature trees.`);
     } catch (err) {
       console.warn('Executive report sync non-fatal error:', err);
     }
@@ -1480,14 +1494,14 @@ Calculate your exact vehicle savings free at: https://www.evcalculator.online/`;
     }
   });
 
-  // Hide mobile floating bar when user scrolls near the breakdown table
+  // Hide mobile floating bar once user reaches or scrolls past the breakdown table (never overlaps Footer/FAQs)
   const breakdownSection = document.getElementById('breakdown');
   const mobileFloatingBar = document.getElementById('mobileFloatingBar');
   if (breakdownSection && mobileFloatingBar) {
     window.addEventListener('scroll', () => {
       const rect = breakdownSection.getBoundingClientRect();
-      if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-        mobileFloatingBar.style.transform = 'translateY(120%)';
+      if (rect.top <= window.innerHeight - 60) {
+        mobileFloatingBar.style.transform = 'translateY(140%)';
       } else {
         mobileFloatingBar.style.transform = 'translateY(0)';
       }
@@ -1499,6 +1513,7 @@ Calculate your exact vehicle savings free at: https://www.evcalculator.online/`;
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       if (tz.includes('London')) return 'GB';
+      if (/America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal)/i.test(tz)) return 'CA';
       if (tz.startsWith('America/')) return 'US';
     } catch(e) {}
     return 'US'; // Default to primary target market (US)
@@ -1510,6 +1525,8 @@ Calculate your exact vehicle savings free at: https://www.evcalculator.online/`;
     const detected = autoDetectCountry();
     if (detected === 'GB') {
       setRegion('GB');
+    } else if (detected === 'CA') {
+      setRegion('CA');
     } else {
       setRegion('US');
     }
@@ -1522,6 +1539,8 @@ Calculate your exact vehicle savings free at: https://www.evcalculator.online/`;
           const code = data.country.toUpperCase();
           if (code === 'GB') {
             setRegion('GB');
+          } else if (code === 'CA') {
+            setRegion('CA');
           } else if (code === 'US') {
             setRegion('US');
           }

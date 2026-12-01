@@ -5,10 +5,11 @@ import AdBannerResponsive from '../components/ads/AdBannerResponsive.astro';
 import AdNativeBanner from '../components/ads/AdNativeBanner.astro';
 import StateCrossLinks from '../components/StateCrossLinks.astro';
 import AdSkyscrapers from '../components/ads/AdSkyscrapers.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 const pageUrl = 'https://www.evcalculator.online/california-ev-charging-cost';
 const pageTitle = 'California EV Charging Cost Calculator (2026–2027 PG&E, SCE & SDG&E Rates)';
-const pageDescription = 'Calculate exact EV charging costs in California vs. gas. Compare PG&E, SCE, and SDG&E EV Time-of-Use rates (~30¢/kWh avg) with 10% home charging loss included.';
+const pageDescription = 'Calculate CA home EV charging costs vs. gas. Compare PG&E, SCE & SDG&E EV Time-of-Use rates (~30¢/kWh avg) with 10% charging loss included.';
 
 const californiaAppSchema = {
   "@context": "https://schema.org",
@@ -78,6 +79,11 @@ const californiaFaqSchema = {
 >
   <main id="calculator-app" class="w-full py-6 sm:py-8 scroll-mt-20 overflow-x-clip" role="main">
     <AdSkyscrapers>
+      <Breadcrumbs items={[
+        { name: 'Home', url: '/' },
+        { name: 'California EV Charging Cost' }
+      ]} />
+
       <!-- Compact State Landing Header -->
       <header class="mb-5 bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/50 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs">
         <div class="flex flex-wrap items-center gap-2 mb-2.5">
