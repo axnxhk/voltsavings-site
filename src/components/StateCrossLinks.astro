@@ -1,0 +1,94 @@
+---
+export interface Props {
+  currentState?: 'HOME' | 'CA' | 'TX' | 'FL';
+  compact?: boolean;
+}
+
+const { currentState = 'HOME', compact = false } = Astro.props;
+
+const stateLinks = [
+  {
+    code: 'CA',
+    name: 'California',
+    href: '/california-ev-charging-cost',
+    rate: '$0.30/kWh',
+    gas: '$4.60/gal',
+    utilities: 'PG&E EV2-A, SCE & SDG&E',
+  },
+  {
+    code: 'TX',
+    name: 'Texas',
+    href: '/texas-ev-charging-cost',
+    rate: '$0.16/kWh',
+    gas: '$3.10/gal',
+    utilities: 'ERCOT & Free Nights Plans',
+  },
+  {
+    code: 'FL',
+    name: 'Florida',
+    href: '/florida-ev-charging-cost',
+    rate: '$0.15/kWh',
+    gas: '$3.40/gal',
+    utilities: 'FPL Evolution & Duke Energy',
+  },
+];
+---
+
+<section
+  class={`${compact ? 'mt-8' : 'mt-10'} bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs`}
+  aria-label="Popular US State EV Calculators"
+>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+    <div>
+      <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 block mb-0.5">
+        US REGIONAL ELECTRICITY CALIBRATIONS
+      </span>
+      <h2 class="text-base sm:text-lg font-black text-gray-950">
+        {currentState === 'HOME' ? 'Popular US State EV Charging Cost Calculators' : 'Compare Other US State EV Calculators'}
+      </h2>
+    </div>
+    {currentState !== 'HOME' && (
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-950 hover:bg-emerald-700 text-white text-xs font-black transition-colors self-start sm:self-auto"
+      >
+        <i class="fa-solid fa-globe text-emerald-400"></i> Main US / UK / Global Calculator →
+      </a>
+    )}
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    {stateLinks.map((st) => {
+      const isCurrent = st.code === currentState;
+      return (
+        <a
+          href={st.href}
+          aria-current={isCurrent ? 'page' : undefined}
+          class={`group rounded-2xl p-4 border-2 transition-all flex flex-col justify-between ${
+            isCurrent
+              ? 'bg-emerald-50/80 border-emerald-500 shadow-xs'
+              : 'bg-white border-gray-200 hover:border-emerald-500 hover:shadow-sm'
+          }`}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-sm font-black text-gray-950 group-hover:text-emerald-700 transition-colors">
+                🇺🇸 {st.name} EV Calculator
+              </span>
+              {isCurrent ? (
+                <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-600 text-white">Active</span>
+              ) : (
+                <i class="fa-solid fa-arrow-right text-xs text-gray-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all"></i>
+              )}
+            </div>
+            <p class="text-[11px] text-gray-600 font-medium mb-2.5">{st.utilities}</p>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-bold pt-2 border-t border-gray-100">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">{st.rate}</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">Gas {st.gas}</span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</section>

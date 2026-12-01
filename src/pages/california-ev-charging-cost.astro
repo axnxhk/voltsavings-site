@@ -1,0 +1,270 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Calculator from '../components/Calculator.astro';
+import AdBannerResponsive from '../components/ads/AdBannerResponsive.astro';
+import AdNativeBanner from '../components/ads/AdNativeBanner.astro';
+import StateCrossLinks from '../components/StateCrossLinks.astro';
+import AdSkyscrapers from '../components/ads/AdSkyscrapers.astro';
+
+const pageUrl = 'https://www.evcalculator.online/california-ev-charging-cost';
+const pageTitle = 'California EV Charging Cost Calculator (2026–2027 PG&E, SCE & SDG&E Rates)';
+const pageDescription = 'Calculate exact EV charging costs in California vs. gas. Compare PG&E, SCE, and SDG&E EV Time-of-Use rates (~30¢/kWh avg) with 10% home charging loss included.';
+
+const californiaAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "California EV Charging Cost Calculator (PG&E, SCE & SDG&E)",
+  "url": pageUrl,
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Interactive California electric vehicle charging cost calculator pre-calibrated to $0.30/kWh EV Time-of-Use rates and $4.60/gallon California gasoline.",
+  "featureList": [
+    "Pre-loaded with California average EV TOU electricity ($0.30/kWh) and gas ($4.60/gal)",
+    "Compares PG&E EV2-A, SCE TOU-D-PRIME, and SDG&E EV-TOU-5 overnight windows",
+    "Calculates cost per mile, full 60 kWh charge cost with 10% AC loss, and 5-year fuel savings"
+  ]
+};
+
+const californiaFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does it cost to charge an electric car at home in California?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On an average California off-peak EV Time-of-Use rate of $0.30 per kWh, fully charging a 60 kWh EV battery (drawing 66.67 kWh from the wall with 10% Level 2 charging loss) costs $20.00. At 3.8 miles/kWh, that works out to 8.8 cents per mile—roughly half the cost of fueling a 28 MPG gas car at $4.60/gallon (16.4 cents per mile)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cheapest PG&E, SCE, or SDG&E rate plan for California EV owners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The cheapest options are dedicated EV Time-of-Use (TOU) rate plans that discount overnight charging between midnight and 6:00 AM: PG&E EV2-A (around $0.31/kWh off-peak), Southern California Edison TOU-D-PRIME (around $0.24–$0.26/kWh off-peak), and SDG&E EV-TOU-5 (around $0.14–$0.17/kWh super off-peak with a $16 monthly service fee)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should California drivers avoid charging their EV between 4 PM and 9 PM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "California utilities enforce steep peak pricing between 4:00 PM and 9:00 PM when solar generation drops off and grid demand peaks. Peak rates on PG&E, SCE, and SDG&E frequently reach $0.54 to $0.68 per kWh, pushing EV running costs to 15–18 cents per mile—nearly as expensive as buying $4.60/gallon California gasoline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an EV still cheaper than gas in California despite high electricity prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided you charge overnight on an EV Time-of-Use plan or pair charging with rooftop solar. Because California gas prices stay elevated near $4.60/gallon, a 28 MPG gas vehicle costs $2,464 per year for 15,000 miles of driving. Charging an EV at $0.30/kWh costs about $1,316 per year (including 10% charging loss), saving over $1,148 annually on fuel alone."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={pageUrl}
+  schema={[californiaAppSchema, californiaFaqSchema]}
+>
+  <main id="calculator-app" class="w-full py-6 sm:py-8 scroll-mt-20 overflow-x-clip" role="main">
+    <AdSkyscrapers>
+      <!-- Compact State Landing Header -->
+      <header class="mb-5 bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/50 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black uppercase tracking-wider">
+            <span>🇺🇸 California Calibration</span>
+            <span class="text-emerald-400">•</span>
+            <span>$0.30/kWh &amp; $4.60/gal</span>
+          </span>
+          <a href="/" class="text-[11px] font-bold text-gray-500 hover:text-emerald-700 underline">
+            ← Switch to National US / UK Calculator
+          </a>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-tight mb-2">
+          California EV Charging Cost Calculator (2026–2027 PG&amp;E, SCE &amp; SDG&amp;E Rates)
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed max-w-3xl">
+          Pre-loaded in <strong>US ($/Gallon)</strong> mode with California's benchmark EV Time-of-Use rate (<strong>$0.30/kWh</strong>) and regular gasoline average (<strong>$4.60/gallon</strong>). Adjust any input below to match your PG&amp;E, SCE, or SDG&amp;E tariff and daily commute.
+        </p>
+      </header>
+
+      <!-- Top Responsive Banner Ad -->
+      <AdBannerResponsive />
+
+      <!-- Interactive Calculator (Pre-loaded with California Defaults) -->
+      <Calculator
+        initialRegion="US"
+        initialElectricityRate={0.30}
+        initialFuelPrice={4.60}
+        stateName="California"
+      />
+
+      <!-- California-Specific Utility & Charging Economics Guide -->
+      <article class="mt-10 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-xs">
+        <h2 class="text-xl sm:text-2xl font-black text-gray-950 mb-4 tracking-tight">
+          California EV Charging Costs: Navigating PG&amp;E, SCE &amp; SDG&amp;E Time-of-Use Plans
+        </h2>
+
+        <p class="text-sm text-gray-700 leading-relaxed mb-4 font-medium">
+          California leads the United States in electric vehicle adoption, yet it also carries some of the highest residential electricity rates in the country alongside steep gasoline prices averaging <strong>$4.60 per gallon</strong>. Whether driving an EV saves you thousands per year in the Golden State depends almost entirely on <em>when</em> you plug in and which investor-owned utility rate plan your household selects.
+        </p>
+
+        <p class="text-sm text-gray-700 leading-relaxed mb-6 font-medium">
+          Under standard tiered residential plans (such as PG&amp;E E-1 or SCE Domestic), pushing past your baseline electricity allowance immediately triggers high-usage tiers costing <strong>$0.44 to $0.52 per kWh</strong>. Fortunately, all three major California investor-owned utilities offer dedicated Electric Vehicle Time-of-Use (TOU) rate plans designed to slash overnight fueling expenses while penalizing afternoon grid consumption.
+        </p>
+
+        <h3 class="text-lg font-black text-gray-950 mb-3">
+          Major California Utility EV Rate Plans Compared (2026–2027)
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <strong class="text-sm font-black text-gray-950 block mb-1">PG&amp;E EV2-A (Northern CA)</strong>
+            <span class="text-xs font-black text-emerald-700 block mb-1.5">Off-Peak: ~$0.31/kWh (12 AM – 3 PM)</span>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Eliminates tiered baseline penalties. Avoid the 4:00 PM–9:00 PM peak window, when rates spike above <strong>$0.60/kWh</strong> in summer.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <strong class="text-sm font-black text-gray-950 block mb-1">SCE TOU-D-PRIME (Southern CA)</strong>
+            <span class="text-xs font-black text-emerald-700 block mb-1.5">Off-Peak: ~$0.25/kWh (9 PM – 4 PM)</span>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Available to EV, heat pump, or battery owners in Southern California Edison territory. Offers generous 19-hour daily off-peak windows.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <strong class="text-sm font-black text-gray-950 block mb-1">SDG&amp;E EV-TOU-5 (San Diego)</strong>
+            <span class="text-xs font-black text-emerald-700 block mb-1.5">Super Off-Peak: ~$0.15/kWh (12 AM – 6 AM)</span>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Delivers California's lowest overnight rate in exchange for a $16/month fixed fee, but enforces <strong>$0.65+/kWh</strong> peak tariffs from 4–9 PM.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-black text-gray-950 mb-3">
+          Why Daytime Peak Charging Destroys California EV Savings
+        </h3>
+
+        <p class="text-sm text-gray-700 leading-relaxed mb-6 font-medium">
+          Because solar power floods California's grid at midday and drops rapidly in the late afternoon, utilities enforce an aggressive <strong>4:00 PM to 9:00 PM peak surcharge</strong>. If you arrive home at 5:30 PM and let your Level 2 charger start immediately without a scheduled departure timer, you will pay roughly <strong>$0.55 to $0.68 per kWh</strong>. Factoring in 10% AC-to-DC onboard charging loss, peak charging costs <strong>16¢–20¢ per mile</strong>—erasing nearly all savings compared to a 32 MPG gas car. Setting a simple 12:05 AM charge schedule inside your Tesla, Rivian, or Chevy app instantly cuts that cost in half.
+        </p>
+
+        <h3 class="text-lg font-black text-gray-950 mb-3">
+          Comparison Table: 60 kWh EV Home Charge vs. California Gasoline ($4.60/gal)
+        </h3>
+        <p class="text-xs text-gray-600 mb-3 font-medium">
+          Assumes a 60 kWh EV (e.g., Model 3 / Equinox EV) achieving 3.8 miles/kWh (228 miles per full charge) with 10% Level 2 AC charging loss (<strong>66.67 kWh</strong> drawn from the wall), compared against a 28 MPG gasoline SUV at $4.60/gallon.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-gray-200 mb-4">
+          <table class="w-full text-left text-xs sm:text-sm text-gray-800">
+            <thead class="bg-gray-950 text-white uppercase text-[10px] tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4">California Charging / Fuel Scenario</th>
+                <th class="py-3.5 px-3 text-center">Energy Rate</th>
+                <th class="py-3.5 px-3 text-right">Full Charge (228 mi)</th>
+                <th class="py-3.5 px-4 text-right">Cost Per Mile</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 font-medium">
+              <tr class="bg-emerald-50/50">
+                <td class="py-3.5 px-4 font-bold text-emerald-950">SDG&amp;E EV-TOU-5 Super Off-Peak (12–6 AM)</td>
+                <td class="py-3.5 px-3 text-center font-bold text-emerald-700">$0.15 / kWh</td>
+                <td class="py-3.5 px-3 text-right font-black text-emerald-900">$10.00</td>
+                <td class="py-3.5 px-4 text-right font-black text-emerald-700">4.4¢ / mi</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-gray-950">CA Average EV TOU Off-Peak (PG&amp;E / SCE)</td>
+                <td class="py-3.5 px-3 text-center font-bold">$0.30 / kWh</td>
+                <td class="py-3.5 px-3 text-right font-black">$20.00</td>
+                <td class="py-3.5 px-4 text-right font-bold text-emerald-700">8.8¢ / mi</td>
+              </tr>
+              <tr class="bg-amber-50/50">
+                <td class="py-3.5 px-4 font-bold text-amber-950">CA Standard Tiered / Daytime Peak (4–9 PM)</td>
+                <td class="py-3.5 px-3 text-center font-bold text-amber-800">$0.48 / kWh</td>
+                <td class="py-3.5 px-3 text-right font-black text-amber-900">$32.00</td>
+                <td class="py-3.5 px-4 text-right font-bold text-amber-800">14.0¢ / mi</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-gray-950">CA Public DC Supercharger (DC Direct, No AC Loss)</td>
+                <td class="py-3.5 px-3 text-center font-bold">$0.54 / kWh</td>
+                <td class="py-3.5 px-3 text-right font-black">$32.40</td>
+                <td class="py-3.5 px-4 text-right font-bold text-red-600">14.2¢ / mi</td>
+              </tr>
+              <tr class="bg-red-50/40">
+                <td class="py-3.5 px-4 font-bold text-red-950">California Gas Car (28 MPG @ $4.60/gal)</td>
+                <td class="py-3.5 px-3 text-center font-bold text-red-700">$4.60 / gal</td>
+                <td class="py-3.5 px-3 text-right font-black text-red-700">$37.46</td>
+                <td class="py-3.5 px-4 text-right font-black text-red-700">16.4¢ / mi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- State Cross-Links & Main Calculator Navigation -->
+      <StateCrossLinks currentState="CA" />
+
+      <!-- California FAQ Section -->
+      <section class="mt-10 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-xs" aria-labelledby="ca-faq-heading">
+        <h2 id="ca-faq-heading" class="text-xl sm:text-2xl font-black text-gray-950 mb-5">
+          California EV Charging Frequently Asked Questions
+        </h2>
+        <div class="space-y-3">
+          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+            <summary class="flex justify-between items-center text-sm font-black text-gray-950">
+              <span>How much does it cost to charge an electric car at home in California?</span>
+              <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+            </summary>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+              At California's typical off-peak EV rate of <strong>$0.30/kWh</strong>, charging a 60 kWh EV from 0–100% (drawing 66.67 kWh from the wall with 10% Level 2 loss) costs <strong>$20.00</strong>, or roughly <strong>8.8 cents per mile</strong>. That cuts fuel expenditure nearly in half compared to paying $4.60/gallon for gasoline (16.4¢/mile).
+            </p>
+          </details>
+
+          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+            <summary class="flex justify-between items-center text-sm font-black text-gray-950">
+              <span>What is the cheapest PG&amp;E, SCE, or SDG&amp;E rate plan for California EV owners?</span>
+              <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+            </summary>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+              Overnight EV Time-of-Use plans yield the lowest cost per mile: <strong>PG&amp;E EV2-A</strong> (~$0.31/kWh off-peak), <strong>SCE TOU-D-PRIME</strong> (~$0.25/kWh off-peak), and <strong>SDG&amp;E EV-TOU-5</strong> (~$0.15/kWh super off-peak between midnight and 6:00 AM with a $16/month fixed charge).
+            </p>
+          </details>
+
+          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+            <summary class="flex justify-between items-center text-sm font-black text-gray-950">
+              <span>Why should California drivers avoid charging their EV between 4 PM and 9 PM?</span>
+              <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+            </summary>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+              Peak demand surcharges between 4:00 PM and 9:00 PM push electricity rates to <strong>$0.54–$0.68/kWh</strong> across PG&amp;E, SCE, and SDG&amp;E. Charging during peak hours drives EV fuel costs to 15¢–19¢ per mile, negating most of the financial advantage over hybrid or gasoline vehicles.
+            </p>
+          </details>
+
+          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+            <summary class="flex justify-between items-center text-sm font-black text-gray-950">
+              <span>Is an EV still cheaper than gas in California despite high electricity prices?</span>
+              <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+            </summary>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+              Yes. With regular gasoline hovering around $4.60/gallon, an EV charged overnight on an off-peak TOU plan saves roughly <strong>$1,100 to $1,800 per year</strong> for a 15,000-mile driver—and even more when paired with off-peak solar self-consumption or municipal utilities like SMUD or LADWP.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Mid/Bottom Native Ad -->
+      <AdNativeBanner />
+    </AdSkyscrapers>
+  </main>
+</Layout>

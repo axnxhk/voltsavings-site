@@ -1,8 +1,29 @@
 ---
 import AdBanner300x250 from './ads/AdBanner300x250.astro';
+
+export interface Props {
+  initialRegion?: 'US' | 'GB' | 'CA' | 'GLOBAL';
+  initialElectricityRate?: number;
+  initialFuelPrice?: number;
+  stateName?: string;
+}
+
+const {
+  initialRegion,
+  initialElectricityRate,
+  initialFuelPrice,
+  stateName,
+} = Astro.props;
 ---
 
-<div id="calculator-inner" class="scroll-mt-20">
+<div
+  id="calculator-inner"
+  class="scroll-mt-20"
+  data-initial-region={initialRegion}
+  data-initial-elec={initialElectricityRate !== undefined ? String(initialElectricityRate) : undefined}
+  data-initial-fuel={initialFuelPrice !== undefined ? String(initialFuelPrice) : undefined}
+  data-state-name={stateName}
+>
   
   <!-- Floating Mobile Summary Pill (Shows on mobile when adjusting inputs) -->
   <div id="mobileFloatingBar" class="fixed bottom-4 left-4 right-4 z-40 sm:hidden bg-gray-900/95 backdrop-blur-md text-white p-3.5 rounded-2xl shadow-2xl border border-gray-700/60 flex items-center justify-between transition-all duration-300 transform translate-y-0">
@@ -291,7 +312,7 @@ import AdBanner300x250 from './ads/AdBanner300x250.astro';
             <label id="lblFuelPrice" for="fuelPrice" class="block text-xs text-black font-black mb-1">Fuel Price (per Liter)</label>
             <div class="relative">
               <span class="currency-symbol absolute left-3 top-2.5 text-xs text-gray-500 font-black pointer-events-none">$</span>
-              <input type="number" id="fuelPrice" value="3.50" min="0" step="0.01" class="w-full bg-white border-2 border-amber-200 rounded-xl pl-9 pr-3 py-2 text-base sm:text-sm text-black focus:outline-none focus:border-amber-600 font-black min-h-[44px]">
+              <input type="number" id="fuelPrice" value={initialFuelPrice !== undefined ? initialFuelPrice.toFixed(2) : "3.50"} min="0" step="0.01" class="w-full bg-white border-2 border-amber-200 rounded-xl pl-9 pr-3 py-2 text-base sm:text-sm text-black focus:outline-none focus:border-amber-600 font-black min-h-[44px]">
             </div>
             <p id="txtFuelPriceHint" class="text-[11px] text-gray-600 mt-1 font-medium">Standard fuel pump price</p>
           </div>
@@ -326,7 +347,7 @@ import AdBanner300x250 from './ads/AdBanner300x250.astro';
             <label for="electricityRate" class="block text-xs text-black font-black mb-1">Electricity Rate (per Unit / kWh)</label>
             <div class="relative">
               <span class="currency-symbol absolute left-3 top-2.5 text-xs text-gray-500 font-black pointer-events-none">$</span>
-              <input type="number" id="electricityRate" value="0.16" min="0" step="0.001" class="w-full bg-white border-2 border-emerald-300 rounded-xl pl-9 pr-3 py-2 text-base sm:text-sm text-black focus:outline-none focus:border-emerald-600 font-black min-h-[44px]">
+              <input type="number" id="electricityRate" value={initialElectricityRate !== undefined ? initialElectricityRate.toFixed(2) : "0.16"} min="0" step="0.001" class="w-full bg-white border-2 border-emerald-300 rounded-xl pl-9 pr-3 py-2 text-base sm:text-sm text-black focus:outline-none focus:border-emerald-600 font-black min-h-[44px]">
             </div>
             <p id="txtElectricityHint" class="text-[11px] text-gray-600 mt-1 font-medium">Residential grid electricity tariff</p>
             
@@ -557,7 +578,14 @@ import AdBanner300x250 from './ads/AdBanner300x250.astro';
   };
 
   // State
-  let activeRegion: 'US' | 'GB' | 'CA' | 'GLOBAL' = 'US';
+  const calcInnerEl = document.getElementById('calculator-inner');
+  const overrideRegion = calcInnerEl?.getAttribute('data-initial-region') as 'US' | 'GB' | 'CA' | 'GLOBAL' | null;
+  const overrideElec = calcInnerEl?.getAttribute('data-initial-elec');
+  const overrideFuel = calcInnerEl?.getAttribute('data-initial-fuel');
+  const overrideStateName = calcInnerEl?.getAttribute('data-state-name');
+  const hasStateOverride = Boolean(overrideRegion || overrideElec || overrideFuel);
+
+  let activeRegion: 'US' | 'GB' | 'CA' | 'GLOBAL' = overrideRegion || 'US';
   let isMetric = false;
   let selectedDays = 26;
   let currentCountry = 'US';
@@ -707,6 +735,12 @@ import AdBanner300x250 from './ads/AdBanner300x250.astro';
         { label: 'California PG&E ($0.34/kWh)', rate: 0.34 },
         { label: 'DC Fast Charger ($0.48/kWh)', rate: 0.48 }
       ];
+      if (overrideStateName && overrideElec) {
+        const stateRate = Number(overrideElec);
+        if (!Number.isNaN(stateRate) && !list.some(item => Math.abs(item.rate - stateRate) < 0.001)) {
+          list.unshift({ label: `${overrideStateName} Avg ($${stateRate.toFixed(2)}/kWh)`, rate: stateRate });
+        }
+      }
     } else if (reg === 'GB') {
       list = [
         { label: 'Ofgem Price Cap (24.5p/kWh)', rate: 0.245 },
@@ -763,7 +797,13 @@ import AdBanner300x250 from './ads/AdBanner300x250.astro';
     if (btnRegionGlobal) btnRegionGlobal.className = (region === 'GLOBAL') ? activeClass : inactiveClass;
 
     if (region === 'US') {
-      if (activeRegionBadge) activeRegionBadge.innerText = "🇺🇸 US Mode ($ / Miles)";
+      const usDefaultFuel = overrideFuel || "3.50";
+      const usDefaultElec = overrideElec || "0.16";
+      const stateAvgLabel = overrideStateName ? `${overrideStateName} Avg` : "US Avg";
+
+      if (activeRegionBadge) {
+        activeRegionBadge.innerText = overrideStateName ? `🇺🇸 ${overrideStateName} Mode ($ / Miles)` : "🇺🇸 US Mode ($ / Miles)";
+      }
       currentCountry = 'US';
       currentSymbol = '$';
       currentCurrencyCode = 'USD';
@@ -772,15 +812,15 @@ import AdBanner300x250 from './ads/AdBanner300x250.astro';
       if (currencySelect) currencySelect.value = 'US';
 
       if (lblFuelPrice) lblFuelPrice.innerText = "Gas / Gasoline Price";
-      if (txtFuelPriceHint) txtFuelPriceHint.innerText = "Price per US Gallon ($/gal) • US Avg: $3.50";
+      if (txtFuelPriceHint) txtFuelPriceHint.innerText = `Price per US Gallon ($/gal) • ${stateAvgLabel}: $${usDefaultFuel}`;
       if (lblFuelEfficiency) lblFuelEfficiency.innerText = "Fuel Economy (US MPG)";
       if (lblEvEfficiency) lblEvEfficiency.innerText = "EV Efficiency (mi/kWh)";
-      if (txtElectricityHint) txtElectricityHint.innerText = "Electricity Rate per kWh ($/kWh) • US Avg: $0.16";
+      if (txtElectricityHint) txtElectricityHint.innerText = `Electricity Rate per kWh ($/kWh) • ${stateAvgLabel}: $${usDefaultElec}`;
       if (lblEvModelSelect) lblEvModelSelect.innerText = "Popular US EV Models Dropdown:";
       if (lblElectricityChips) lblElectricityChips.innerText = "Popular US Electricity Rates:";
 
-      fuelPrice.value = "3.50";
-      electricityRate.value = "0.16";
+      fuelPrice.value = usDefaultFuel;
+      electricityRate.value = usDefaultElec;
       fuelMaint.value = "35";
       evMaint.value = "10";
       dailyDistance.value = "35";
@@ -1464,25 +1504,29 @@ Calculate your exact vehicle savings free at: https://www.evcalculator.online/`;
     return 'US'; // Default to primary target market (US)
   }
 
-  const detected = autoDetectCountry();
-  if (detected === 'GB') {
-    setRegion('GB');
+  if (hasStateOverride) {
+    setRegion(overrideRegion || 'US');
   } else {
-    setRegion('US');
-  }
+    const detected = autoDetectCountry();
+    if (detected === 'GB') {
+      setRegion('GB');
+    } else {
+      setRegion('US');
+    }
 
-  // Fallback to IP lookup
-  fetch('https://api.country.is')
-    .then(res => res.json())
-    .then(data => {
-      if (data && data.country) {
-        const code = data.country.toUpperCase();
-        if (code === 'GB') {
-          setRegion('GB');
-        } else if (code === 'US') {
-          setRegion('US');
+    // Fallback to IP lookup
+    fetch('https://api.country.is')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.country) {
+          const code = data.country.toUpperCase();
+          if (code === 'GB') {
+            setRegion('GB');
+          } else if (code === 'US') {
+            setRegion('US');
+          }
         }
-      }
-    })
-    .catch(() => {});
+      })
+      .catch(() => {});
+  }
 </script>

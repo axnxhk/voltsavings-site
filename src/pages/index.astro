@@ -4,6 +4,7 @@ import Calculator from '../components/Calculator.astro';
 import AdBannerResponsive from '../components/ads/AdBannerResponsive.astro';
 import AdNativeBanner from '../components/ads/AdNativeBanner.astro';
 import AdSkyscrapers from '../components/ads/AdSkyscrapers.astro';
+import StateCrossLinks from '../components/StateCrossLinks.astro';
 
 // Enhanced Structured Data (JSON-LD) for SoftwareApplication & Comprehensive US/UK FAQPage
 const calculatorSchema = {
@@ -233,6 +234,7 @@ const faqSchema = {
       <!-- Top Responsive Ad (468x60 Desktop / 320x50 Mobile) -->
       <AdBannerResponsive />
       <Calculator />
+      <StateCrossLinks currentState="HOME" compact={true} />
     </AdSkyscrapers>
   </main>
 

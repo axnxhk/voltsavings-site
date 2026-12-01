@@ -4,6 +4,11 @@
 ## Core Interactive Tool
 - [EV Charging Cost Calculator (US & UK Modes)](https://www.evcalculator.online/): Calculate cost per mile, cost per full charge (0-100% & 10-80%), and monthly/annual savings vs gas or petrol with Level 2 charging loss factored in.
 
+## US State EV Cost Calculators
+- [California EV Charging Cost Calculator (PG&E, SCE & SDG&E Rates)](https://www.evcalculator.online/california-ev-charging-cost)
+- [Texas EV Charging Cost Calculator (ERCOT & Free Nights Math)](https://www.evcalculator.online/texas-ev-charging-cost)
+- [Florida EV Charging Cost Calculator (FPL & Duke Energy Rates)](https://www.evcalculator.online/florida-ev-charging-cost)
+
 ## Key 2026/2027 Data Guides & Cost Breakdowns
 - [UK January 2027 Energy Price Cap Confirmed: EV Charging Cost vs Petrol (32.69p/kWh Math)](https://www.evcalculator.online/blog/uk-january-2027-energy-price-cap-ev-charging-cost)
 - [Winter EV Charging Cost & Cold Weather Economics (US & UK)](https://www.evcalculator.online/blog/winter-ev-charging-cost-cold-weather-2026)
