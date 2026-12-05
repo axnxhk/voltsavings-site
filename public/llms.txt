@@ -10,6 +10,7 @@
 - [Florida EV Charging Cost Calculator (FPL & Duke Energy Rates)](https://www.evcalculator.online/florida-ev-charging-cost)
 
 ## Key 2026/2027 Data Guides & Cost Breakdowns
+- [Tesla Model Y Charging Cost (2026–2027): Home vs Supercharger vs Gas](https://www.evcalculator.online/blog/tesla-model-y-charging-cost-home-vs-supercharger-vs-gas)
 - [UK January 2027 Energy Price Cap Confirmed: EV Charging Cost vs Petrol (32.69p/kWh Math)](https://www.evcalculator.online/blog/uk-january-2027-energy-price-cap-ev-charging-cost)
 - [Winter EV Charging Cost & Cold Weather Economics (US & UK)](https://www.evcalculator.online/blog/winter-ev-charging-cost-cold-weather-2026)
 - [Tesla Supercharger Cost per kWh (Late 2026): Member vs Non-Member](https://www.evcalculator.online/blog/tesla-supercharger-cost-per-kwh-2026-member-vs-non-member)

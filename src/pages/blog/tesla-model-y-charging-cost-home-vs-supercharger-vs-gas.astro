@@ -1,0 +1,326 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+const modelYFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does it cost to fully charge a Tesla Model Y at home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the US residential average of $0.175/kWh (factoring in 90% Level 2 AC charging efficiency), a 0–100% home charge costs $11.67 for a 60 kWh Model Y RWD (66.67 kWh wall draw) and $14.58 for a 75 kWh Model Y Long Range AWD (83.33 kWh wall draw). In the UK under the confirmed January 2027 Ofgem cap (32.69p/kWh), a full 75 kWh home charge costs £27.24, or just £5.42 on a 6.5p/kWh smart overnight EV tariff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a Tesla Model Y add to your monthly electric bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Driving 1,000 miles per month in a Tesla Model Y Long Range (averaging 3.9 miles/kWh driven, or 3.51 miles/kWh from the wall after 10% Level 2 loss) uses roughly 285 kWh per month on your electric bill. At $0.175/kWh, your monthly electricity bill increases by about $49.86—while eliminating roughly $123/month in gasoline for an equivalent 28 MPG compact SUV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a Tesla Model Y cheaper to charge at home or at a Supercharger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Home charging is roughly 2x to 3x cheaper than public Supercharging. At late-2026 US Supercharger member rates averaging $0.41/kWh (92% DC efficiency), charging a Model Y Long Range from 20% to 80% costs $20.05 (~11.4 cents/mile), compared with $8.75 (~5.0 cents/mile) on home Level 2 charging at $0.175/kWh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to charge a Tesla Model Y in California vs Texas vs Florida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 1,000 miles per month (285 kWh wall draw), home Model Y charging costs roughly $85.50/mo on California off-peak EV Time-of-Use plans (~$0.30/kWh) versus $131/mo+ on standard daytime rates, $45.60/mo in Texas ($0.16/kWh average, or lower with Free Nights plans), and $42.75/mo in Florida ($0.15/kWh average)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Level 1 (120V) charging cost more per mile than a Level 2 (240V) Tesla Wall Connector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A 120V Level 1 standard outlet runs the vehicle's onboard charger, coolant pumps, and computers for far longer periods, dropping real-world charging efficiency to roughly 80%–84%. A 240V Level 2 Wall Connector achieves around 90% AC efficiency, reducing wasted electricity on your utility meter by 6%–10% every month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a Tesla Model Y still cheaper than petrol or gas per mile in 2026 and 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In the US, home Model Y charging (~5.0 cents/mile at $0.175/kWh) beats a 28 MPG gas SUV at $3.45/gallon (~12.3 cents/mile) by nearly 60%, saving ~$880 per year at 12,000 miles. In the UK, even on the 32.69p/kWh January 2027 Ofgem price cap (~10.1p/mile), the Model Y beats a 40 MPG petrol SUV (~18.4p/mile at 161.6p/L) by 45%—and overnight 6.5p/kWh tariffs cut running costs to just 2.0p/mile."
+      }
+    }
+  ]
+};
+---
+
+<BlogLayout
+  title="Tesla Model Y Charging Cost (2026–2027): Home, Supercharger & Gas"
+  description="See exact 2026–2027 Tesla Model Y charging cost at home vs Supercharger and gas across US states & UK tariffs, including 10% Level 2 charging loss."
+  category="US & UK EV Economics"
+  updatedDate="Updated 5 Dec 2026"
+  publishedTime="2026-12-05T10:00:00Z"
+  modifiedTime="2026-12-05T10:00:00Z"
+  author="John"
+  currentSlug="tesla-model-y-charging-cost-home-vs-supercharger-vs-gas"
+  extraSchema={modelYFaqSchema}
+>
+  <!-- Lead Summary -->
+  <p class="text-lg text-[#1C1917] font-semibold mb-6 leading-relaxed">
+    As the world's best-selling electric SUV, the <strong>Tesla Model Y</strong> delivers dramatically lower fueling bills than gasoline SUVs—provided you avoid overpaying at peak public DC stalls. Under late-2026 US electricity rates (<strong>$0.175/kWh</strong> average) and the UK's confirmed January 2027 energy price cap (<strong>32.69p/kWh</strong>), here is the exact, math-verified cost to charge a Tesla Model Y at home versus Supercharging and petrol.
+  </p>
+
+  <!-- Quick Answer Featured Snippet Box -->
+  <div class="my-8 p-6 rounded-2xl bg-[#F8F7F4] border border-[#059669]/40 not-prose">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Quick Answer: 2026–2027 Model Y Charging Cost</span>
+      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Includes 10% Level 2 AC Loss</span>
+    </div>
+    <ul class="space-y-2 text-sm text-[#1C1917] font-medium">
+      <li><strong>US Home Full Charge (0–100% @ $0.175/kWh):</strong> <strong>$11.67</strong> for Model Y RWD (60 kWh) | <strong>$14.58</strong> for Long Range AWD (75 kWh) — roughly <strong>5.0¢ per mile</strong>.</li>
+      <li><strong>US Monthly Electric Bill Impact (1,000 mi/mo):</strong> Adds <strong>~$49.86/mo</strong> (~285 kWh) while saving <strong>~$73/mo</strong> vs a 28 MPG gas SUV at $3.45/gal.</li>
+      <li><strong>US Tesla Supercharger (20–80% @ $0.41/kWh):</strong> Costs <strong>$20.05</strong> (~11.4¢/mile), making home Level 2 charging <strong>56% cheaper</strong>.</li>
+      <li><strong>UK Home Charging (75 kWh Long Range):</strong> <strong>£27.24</strong> full charge on the Jan 2027 Ofgem cap (32.69p/kWh), or just <strong>£5.42</strong> (~2.0p/mile) on a 6.5p/kWh smart EV tariff.</li>
+    </ul>
+    <div class="mt-4 pt-3 border-t border-[#E7E5E4] flex flex-wrap gap-3 text-xs font-bold">
+      <a href="/#calculator-app" class="text-emerald-700 hover:underline">Run your custom Model Y rate in our live calculator →</a>
+    </div>
+  </div>
+
+  <h2 class="text-2xl font-black text-[#1C1917] mt-10 mb-4">1. Tesla Model Y Battery Sizes &amp; Real Wall-Draw Efficiency</h2>
+  <p class="mb-4 leading-relaxed text-[#57534E]">
+    Most EV guides understate charging costs by multiplying battery capacity straight by utility rates. In practice, electricity is lost as heat in the wall charger, cable, and battery thermal management system. As documented in our <a href="/methodology" class="text-emerald-700 font-bold hover:underline">VoltSavings calculation methodology</a>:
+  </p>
+  <ul class="list-disc pl-6 space-y-2 mb-6 text-[#57534E]">
+    <li><strong>Model Y RWD (Standard Range LFP):</strong> ~60 kWh usable pack requires <strong>66.67 kWh</strong> from a 240V Level 2 wall outlet for a 0–100% charge (60 / 0.90 at 90% AC efficiency), or <strong>40.00 kWh</strong> for a 20–80% top-up.</li>
+    <li><strong>Model Y Long Range AWD / Performance (NMC):</strong> ~75 kWh usable pack requires <strong>83.33 kWh</strong> from the wall (75 / 0.90) for 0–100%, or <strong>50.00 kWh</strong> for a 20–80% daily top-up.</li>
+    <li><strong>Tesla Supercharger V3/V4 (DC Fast Charging):</strong> Runs at ~<strong>92% efficiency</strong> (with mild preconditioning overhead), drawing roughly <strong>81.52 kWh</strong> for 0–100% or <strong>48.91 kWh</strong> for 20–80% on Long Range models.</li>
+  </ul>
+
+  <h2 class="text-2xl font-black text-[#1C1917] mt-10 mb-4">2. Cost to Charge a Tesla Model Y: Full Charge vs Daily 20–80%</h2>
+  <p class="mb-4 leading-relaxed text-[#57534E]">
+    For battery longevity—covered in our <a href="/blog/ev-battery-life-2026" class="text-emerald-700 font-bold hover:underline">EV battery lifespan guide</a>—most Long Range NMC owners charge daily up to 80%, while LFP RWD owners charge to 100% weekly for BMS calibration. Here is what every session costs across US and UK networks:
+  </p>
+
+  <div class="overflow-x-auto rounded-2xl border border-[#E7E5E4] my-6 not-prose">
+    <table class="w-full text-left text-xs sm:text-sm text-[#1C1917]">
+      <thead class="bg-[#1C1917] text-white uppercase text-[10px] tracking-wider">
+        <tr>
+          <th class="px-4 py-3 font-bold">Charging Method / Tariff</th>
+          <th class="px-4 py-3 font-bold">Rate / kWh</th>
+          <th class="px-4 py-3 font-bold">RWD 60 kWh (0–100%)</th>
+          <th class="px-4 py-3 font-bold">Long Range 75 kWh (0–100%)</th>
+          <th class="px-4 py-3 font-bold">Long Range Daily (20–80%)</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#E7E5E4] bg-white">
+        <tr>
+          <td class="px-4 py-3 font-bold">US Residential Avg (Level 2)</td>
+          <td class="px-4 py-3 tabular-nums">$0.175</td>
+          <td class="px-4 py-3 font-bold text-emerald-700 tabular-nums">$11.67</td>
+          <td class="px-4 py-3 font-bold text-emerald-700 tabular-nums">$14.58</td>
+          <td class="px-4 py-3 tabular-nums">$8.75</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold">California Off-Peak EV TOU</td>
+          <td class="px-4 py-3 tabular-nums">$0.300</td>
+          <td class="px-4 py-3 tabular-nums">$20.00</td>
+          <td class="px-4 py-3 tabular-nums">$25.00</td>
+          <td class="px-4 py-3 tabular-nums">$15.00</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold">Texas / Florida Home Avg</td>
+          <td class="px-4 py-3 tabular-nums">$0.155</td>
+          <td class="px-4 py-3 font-bold text-emerald-700 tabular-nums">$10.33</td>
+          <td class="px-4 py-3 font-bold text-emerald-700 tabular-nums">$12.92</td>
+          <td class="px-4 py-3 tabular-nums">$7.75</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold">US Tesla Supercharger (Avg)</td>
+          <td class="px-4 py-3 tabular-nums">$0.410</td>
+          <td class="px-4 py-3 text-amber-700 font-bold tabular-nums">$26.74</td>
+          <td class="px-4 py-3 text-amber-700 font-bold tabular-nums">$33.42</td>
+          <td class="px-4 py-3 text-amber-700 font-bold tabular-nums">$20.05</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold">UK Smart EV Tariff (Octopus / E.ON)</td>
+          <td class="px-4 py-3 tabular-nums">6.50p</td>
+          <td class="px-4 py-3 font-bold text-emerald-700 tabular-nums">£4.33</td>
+          <td class="px-4 py-3 font-bold text-emerald-700 tabular-nums">£5.42</td>
+          <td class="px-4 py-3 tabular-nums">£3.25</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold">UK Ofgem Jan 2027 Cap</td>
+          <td class="px-4 py-3 tabular-nums">32.69p</td>
+          <td class="px-4 py-3 tabular-nums">£21.79</td>
+          <td class="px-4 py-3 tabular-nums">£27.24</td>
+          <td class="px-4 py-3 tabular-nums">£16.35</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-xs text-[#57534E] mb-8">
+    <em>Want exact Supercharger member vs non-member pricing? See our dedicated <a href="/blog/tesla-supercharger-cost-per-kwh-2026-member-vs-non-member" class="text-emerald-700 font-bold hover:underline">Late-2026 Tesla Supercharger Cost Breakdown</a>. UK drivers facing the 32.69p cap can compare smart tariffs in our <a href="/blog/uk-january-2027-energy-price-cap-ev-charging-cost" class="text-emerald-700 font-bold hover:underline">January 2027 Ofgem Price Cap Analysis</a>.</em>
+  </p>
+
+  <h2 class="text-2xl font-black text-[#1C1917] mt-10 mb-4">3. Monthly Electric Bill Impact &amp; State-by-State Gas Comparison</h2>
+  <p class="mb-4 leading-relaxed text-[#57534E]">
+    For an average commuter driving <strong>1,000 miles per month</strong> (12,000 miles/year), a Model Y Long Range achieving <strong>3.9 miles/kWh</strong> driven consumes <strong>285 kWh/month from the wall</strong> (1,000 / 3.9 / 0.90). Compare that monthly electric bill increase directly against a <strong>28 MPG compact gas SUV</strong> (like a Honda CR-V or Toyota RAV4 non-hybrid):
+  </p>
+
+  <div class="overflow-x-auto rounded-2xl border border-[#E7E5E4] my-6 not-prose">
+    <table class="w-full text-left text-xs sm:text-sm text-[#1C1917]">
+      <thead class="bg-[#1C1917] text-white uppercase text-[10px] tracking-wider">
+        <tr>
+          <th class="px-4 py-3 font-bold">Region / Dedicated Calculator</th>
+          <th class="px-4 py-3 font-bold">Local EV Rate</th>
+          <th class="px-4 py-3 font-bold">Model Y (1,000 mi/mo)</th>
+          <th class="px-4 py-3 font-bold">Local Gas (28 MPG)</th>
+          <th class="px-4 py-3 font-bold">Annual Fuel Savings</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#E7E5E4] bg-white">
+        <tr>
+          <td class="px-4 py-3 font-bold"><a href="/california-ev-charging-cost" class="text-emerald-700 hover:underline">California (PG&amp;E / SCE TOU)</a></td>
+          <td class="px-4 py-3 tabular-nums">$0.30/kWh</td>
+          <td class="px-4 py-3 font-bold tabular-nums">$85.50 / mo</td>
+          <td class="px-4 py-3 tabular-nums">$164.29 / mo ($4.60/gal)</td>
+          <td class="px-4 py-3 font-black text-emerald-700 tabular-nums">$945 / yr</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold"><a href="/texas-ev-charging-cost" class="text-emerald-700 hover:underline">Texas (ERCOT Residential)</a></td>
+          <td class="px-4 py-3 tabular-nums">$0.16/kWh</td>
+          <td class="px-4 py-3 font-bold tabular-nums">$45.60 / mo</td>
+          <td class="px-4 py-3 tabular-nums">$110.71 / mo ($3.10/gal)</td>
+          <td class="px-4 py-3 font-black text-emerald-700 tabular-nums">$781 / yr</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold"><a href="/florida-ev-charging-cost" class="text-emerald-700 hover:underline">Florida (FPL / Duke Off-Peak)</a></td>
+          <td class="px-4 py-3 tabular-nums">$0.15/kWh</td>
+          <td class="px-4 py-3 font-bold tabular-nums">$42.75 / mo</td>
+          <td class="px-4 py-3 tabular-nums">$121.43 / mo ($3.40/gal)</td>
+          <td class="px-4 py-3 font-black text-emerald-700 tabular-nums">$944 / yr</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold"><a href="/blog/ev-charging-cost-us-2026" class="text-emerald-700 hover:underline">US National Benchmark</a></td>
+          <td class="px-4 py-3 tabular-nums">$0.175/kWh</td>
+          <td class="px-4 py-3 font-bold tabular-nums">$49.86 / mo</td>
+          <td class="px-4 py-3 tabular-nums">$123.21 / mo ($3.45/gal)</td>
+          <td class="px-4 py-3 font-black text-emerald-700 tabular-nums">$880 / yr</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-bold"><a href="/blog/ev-charging-cost-uk-2026" class="text-emerald-700 hover:underline">UK Smart EV Tariff (10k mi/yr)</a></td>
+          <td class="px-4 py-3 tabular-nums">6.5p/kWh</td>
+          <td class="px-4 py-3 font-bold tabular-nums">£16.72 / mo (833 mi)</td>
+          <td class="px-4 py-3 tabular-nums">£153.33 / mo (40 MPG)</td>
+          <td class="px-4 py-3 font-black text-emerald-700 tabular-nums">£1,639 / yr</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mb-6 leading-relaxed text-[#57534E]">
+    Looking at multi-year ownership beyond just electricity vs gas? Read our <a href="/blog/ev-vs-hybrid-vs-gas-cost-2026" class="text-emerald-700 font-bold hover:underline">5-Year EV vs Hybrid vs Gas Cost &amp; Maintenance Breakdown</a> to factor in oil changes, brake wear, insurance, and depreciation.
+  </p>
+
+  <h2 class="text-2xl font-black text-[#1C1917] mt-10 mb-4">4. Level 1 (120V) vs Level 2 (240V) Tesla Wall Connector Efficiency</h2>
+  <p class="mb-4 leading-relaxed text-[#57534E]">
+    Many first-time Tesla owners ask whether charging on a standard 120V wall outlet (Level 1, adding ~3–4 miles per hour) costs the same on their electric bill as a 240V Tesla Wall Connector (Level 2, 48A adding ~44 miles per hour). It does <strong>not</strong>.
+  </p>
+  <p class="mb-6 leading-relaxed text-[#57534E]">
+    Because the Model Y keeps coolant pumps, computers, and battery heaters awake during charging (~250W–300W constant overhead), slow 1.4 kW Level 1 charging wastes <strong>16%–20% of drawn power</strong> as parasitic heat—especially in freezing weather. Upgrading to a 240V Level 2 Wall Connector pushes efficiency up to <strong>~90%</strong>, trimming wasted kWh by roughly 8%–10% year-round. In cold winter climates, see our <a href="/blog/winter-ev-charging-cost-cold-weather-2026" class="text-emerald-700 font-bold hover:underline">Winter EV Charging Cost Guide</a> to prevent 25%+ cold-soak range losses.
+  </p>
+
+  <h2 class="text-2xl font-black text-[#1C1917] mt-10 mb-4">5. Seven Proven Ways to Cut Model Y Charging Costs by 50%–75%</h2>
+  <ol class="list-decimal pl-6 space-y-3 mb-8 text-[#57534E]">
+    <li><strong>Enroll in a Utility EV Time-of-Use (TOU) Plan:</strong> Utilities like PG&amp;E (EV2-A), SCE (TOU-D-PRIME), FPL Evolution, Texas Free Nights, and UK's Intelligent Octopus Go slash overnight rates down to <strong>6.5p/kWh</strong> or <strong>$0.07–$0.30/kWh</strong> off-peak.</li>
+    <li><strong>Use Scheduled Departure in the Tesla App:</strong> Set off-peak charging windows (00:00–06:00) so your Model Y never pulls expensive afternoon peak electricity between 4 PM and 9 PM.</li>
+    <li><strong>Follow the 80/20 Charging Rule on Road Trips:</strong> Complete 80%+ of yearly miles at home and avoid charging past 80% on <a href="/blog/uk-public-ev-charging-network-prices-compared-2026" class="text-emerald-700 font-bold hover:underline">high-cost rapid public chargers</a> where speeds taper sharply.</li>
+    <li><strong>Target Off-Peak Tesla Supercharger Stations:</strong> Many urban V3/V4 Superchargers drop rates by 30%–45% after 10 PM or before 7 AM right inside the Tesla infotainment map.</li>
+    <li><strong>Precondition While Plugged In:</strong> Warm or cool the cabin via the Tesla app 10 minutes before leaving while still connected to wall power—preserving battery range on the road.</li>
+    <li><strong>Keep Tires Inflated to 42 PSI Cold:</strong> Underinflated SUV tires add rolling resistance that quietly increases kWh/100 mi consumption by 4%–7%.</li>
+    <li><strong>Use Aero Wheel Covers on Highway Trips:</strong> Keeping Gemini or Photon aero covers installed on highway commutes improves high-speed efficiency by roughly 3%–5%.</li>
+  </ol>
+
+  <!-- Inline Comparison CTA Banner -->
+  <div class="my-8 p-6 rounded-2xl bg-white border border-[#E7E5E4] shadow-[0_4px_20px_rgba(0,0,0,0.04)] not-prose">
+    <h3 class="text-lg font-black text-[#1C1917] mb-2">Check Your Exact Zip / Postcode Model Y Savings</h3>
+    <p class="text-xs sm:text-sm text-[#57534E] mb-4">
+      Select your local mode below — our calculator already has Model Y presets and factors in the exact 10% Level 2 AC charging loss:
+    </p>
+    <div class="flex flex-wrap gap-2.5 text-xs font-bold">
+      <a href="/#calculator-app" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">US / UK Main Calculator</a>
+      <a href="/california-ev-charging-cost" class="px-3.5 py-2 rounded-xl bg-[#F8F7F4] border border-[#E7E5E4] text-[#1C1917] hover:border-emerald-600 transition-colors">California ($0.30/kWh)</a>
+      <a href="/texas-ev-charging-cost" class="px-3.5 py-2 rounded-xl bg-[#F8F7F4] border border-[#E7E5E4] text-[#1C1917] hover:border-emerald-600 transition-colors">Texas ($0.16/kWh)</a>
+      <a href="/florida-ev-charging-cost" class="px-3.5 py-2 rounded-xl bg-[#F8F7F4] border border-[#E7E5E4] text-[#1C1917] hover:border-emerald-600 transition-colors">Florida ($0.15/kWh)</a>
+    </div>
+  </div>
+
+  <!-- Visible FAQ Section matching JSON-LD -->
+  <h2 class="text-2xl font-black text-[#1C1917] mt-10 mb-5">Frequently Asked Questions: Tesla Model Y Charging Cost</h2>
+  <div class="space-y-3 not-prose">
+    <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 cursor-pointer hover:border-[#059669]/50 transition-colors" open>
+      <summary class="font-bold text-sm text-[#1C1917] flex justify-between items-center list-none">
+        <span>How much does it cost to fully charge a Tesla Model Y at home?</span>
+        <i class="fa-solid fa-chevron-down text-xs text-[#57534E] group-open:rotate-180 transition-transform"></i>
+      </summary>
+      <p class="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+        At the US residential average of $0.175/kWh (with 10% Level 2 loss), a full 0–100% home charge costs <strong>$11.67</strong> for a 60 kWh Model Y RWD and <strong>$14.58</strong> for a 75 kWh Long Range AWD. In the UK on the Jan 2027 Ofgem price cap (32.69p/kWh), a 75 kWh full charge costs <strong>£27.24</strong>—or just <strong>£5.42</strong> on a 6.5p/kWh smart tariff.
+      </p>
+    </details>
+
+    <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 cursor-pointer hover:border-[#059669]/50 transition-colors">
+      <summary class="font-bold text-sm text-[#1C1917] flex justify-between items-center list-none">
+        <span>How much does a Tesla Model Y add to your monthly electric bill?</span>
+        <i class="fa-solid fa-chevron-down text-xs text-[#57534E] group-open:rotate-180 transition-transform"></i>
+      </summary>
+      <p class="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+        At 1,000 miles per month (~285 kWh wall draw), your utility bill increases by roughly <strong>$49.86/month</strong> at the US average of $0.175/kWh, while saving roughly $123/month at the gas pump compared to a 28 MPG SUV.
+      </p>
+    </details>
+
+    <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 cursor-pointer hover:border-[#059669]/50 transition-colors">
+      <summary class="font-bold text-sm text-[#1C1917] flex justify-between items-center list-none">
+        <span>Is a Tesla Model Y cheaper to charge at home or at a Supercharger?</span>
+        <i class="fa-solid fa-chevron-down text-xs text-[#57534E] group-open:rotate-180 transition-transform"></i>
+      </summary>
+      <p class="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+        Home charging is 2x to 3x cheaper. A 20–80% Supercharger stop at $0.41/kWh costs ~$20.05 (~11.4¢/mile), compared to $8.75 (~5.0¢/mile) at home on Level 2 ($0.175/kWh).
+      </p>
+    </details>
+
+    <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 cursor-pointer hover:border-[#059669]/50 transition-colors">
+      <summary class="font-bold text-sm text-[#1C1917] flex justify-between items-center list-none">
+        <span>How much does it cost to charge a Model Y in California vs Texas vs Florida?</span>
+        <i class="fa-solid fa-chevron-down text-xs text-[#57534E] group-open:rotate-180 transition-transform"></i>
+      </summary>
+      <p class="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+        For 1,000 miles/month (285 kWh), California off-peak TOU ($0.30/kWh) runs ~$85.50/mo, Texas ($0.16/kWh avg) runs ~$45.60/mo, and Florida ($0.15/kWh avg) runs ~$42.75/mo—still saving $780–$945/year vs gas in every state.
+      </p>
+    </details>
+
+    <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 cursor-pointer hover:border-[#059669]/50 transition-colors">
+      <summary class="font-bold text-sm text-[#1C1917] flex justify-between items-center list-none">
+        <span>Does Level 1 (120V) charging waste more electricity than Level 2 (240V)?</span>
+        <i class="fa-solid fa-chevron-down text-xs text-[#57534E] group-open:rotate-180 transition-transform"></i>
+      </summary>
+      <p class="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+        Yes. Standard 120V Level 1 outlets typically deliver 80%–84% net efficiency because the vehicle stays awake much longer, whereas 240V Level 2 Wall Connectors achieve ~90% efficiency and waste less energy on your bill.
+      </p>
+    </details>
+
+    <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 cursor-pointer hover:border-[#059669]/50 transition-colors">
+      <summary class="font-bold text-sm text-[#1C1917] flex justify-between items-center list-none">
+        <span>Is a Tesla Model Y still cheaper than petrol or gas per mile in 2026 and 2027?</span>
+        <i class="fa-solid fa-chevron-down text-xs text-[#57534E] group-open:rotate-180 transition-transform"></i>
+      </summary>
+      <p class="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+        Yes. In the US, home Model Y charging (~5.0¢/mile at $0.175/kWh) beats a 28 MPG gas SUV at $3.45/gallon (~12.3¢/mile) by nearly 60%, saving ~$880/year at 12,000 miles. In the UK, even on the 32.69p/kWh January 2027 Ofgem cap (~10.1p/mile), it beats a 40 MPG petrol SUV (~18.4p/mile at 161.6p/L) by 45%, while 6.5p/kWh smart tariffs cut fuel cost to 2.0p/mile.
+      </p>
+    </details>
+  </div>
+</BlogLayout>
