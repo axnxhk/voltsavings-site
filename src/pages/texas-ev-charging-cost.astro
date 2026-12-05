@@ -85,7 +85,7 @@ const texasFaqSchema = {
       ]} />
 
       <!-- Compact State Landing Header -->
-      <header class="mb-5 bg-gradient-to-br from-emerald-50/90 via-white to-blue-50/50 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+      <header class="mb-5 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div class="flex flex-wrap items-center gap-2 mb-2.5">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black uppercase tracking-wider">
             <span>🇺🇸 Texas Calibration</span>
@@ -99,13 +99,10 @@ const texasFaqSchema = {
         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-tight mb-2">
           Texas EV Charging Cost Calculator (2026–2027 ERCOT &amp; Free Nights Math)
         </h1>
-        <p class="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed max-w-3xl">
+        <p class="text-xs sm:text-sm text-[#57534E] font-medium leading-relaxed max-w-3xl">
           Pre-loaded in <strong>US ($/Gallon)</strong> mode with Texas's residential electricity average (<strong>$0.16/kWh</strong>) and regular fuel benchmark (<strong>$3.10/gallon</strong>). Test flat ERCOT plans, Free Nights EV tariffs, and pickups vs. sedans below.
         </p>
       </header>
-
-      <!-- Top Responsive Banner Ad -->
-      <AdBannerResponsive />
 
       <!-- Interactive Calculator (Pre-loaded with Texas Defaults) -->
       <Calculator
@@ -115,17 +112,20 @@ const texasFaqSchema = {
         stateName="Texas"
       />
 
+      <!-- Responsive Banner Ad (Below Calculator) -->
+      <AdBannerResponsive />
+
       <!-- Texas-Specific ERCOT & Fuel Savings Guide -->
-      <article class="mt-10 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-xs">
+      <article class="mt-10 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <h2 class="text-xl sm:text-2xl font-black text-gray-950 mb-4 tracking-tight">
           How Texas's Deregulated ERCOT Grid Shapes Home EV Charging Costs
         </h2>
 
-        <p class="text-sm text-gray-700 leading-relaxed mb-4 font-medium">
+        <p class="text-sm text-[#57534E] leading-relaxed mb-4 font-medium">
           Unlike most states with a single monopoly utility, over 85% of Texans in Dallas–Fort Worth, Houston, and West Texas buy electricity through the deregulated <strong>ERCOT</strong> retail marketplace. Even with Texas gas prices averaging a modest <strong>$3.10 per gallon</strong>, competitive residential electricity averaging <strong>$0.16 per kWh</strong> (all-in with Oncor or CenterPoint delivery fees) gives EV drivers a decisive fueling advantage.
         </p>
 
-        <p class="text-sm text-gray-700 leading-relaxed mb-6 font-medium">
+        <p class="text-sm text-[#57534E] leading-relaxed mb-6 font-medium">
           Because Texas retail electric providers (REPs) such as TXU Energy, Reliant, Rhythm, and Octopus Energy Texas compete aggressively for high-usage customers, EV owners frequently encounter two contrasting rate structures: <strong>straight fixed-rate plans</strong> versus <strong>"Free Nights" / Overnight EV plans</strong>. Picking the wrong structure can quietly inflate your summer AC bill.
         </p>
 
@@ -136,13 +136,13 @@ const texasFaqSchema = {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
             <strong class="text-sm font-black text-amber-950 block mb-1">Watch Out for Daytime Rate Spikes</strong>
-            <p class="text-xs text-gray-700 leading-relaxed">
+            <p class="text-xs text-[#57534E] leading-relaxed">
               Many Texas "Free Nights" plans advertise $0.00 energy between 8:00 PM or 9:00 PM and 6:00 AM, yet charge <strong>$0.22 to $0.28 per kWh</strong> during daylight hours. Because Texas homes run central air conditioning heavily between 1:00 PM and 8:00 PM in summer, a steep daytime rate can wipe out your overnight EV charging savings unless 45%+ of total household usage occurs at night.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
             <strong class="text-sm font-black text-emerald-950 block mb-1">Check TDU Delivery Charges</strong>
-            <p class="text-xs text-gray-700 leading-relaxed">
+            <p class="text-xs text-[#57534E] leading-relaxed">
               Always read the Electricity Facts Label (EFL). Some overnight plans waive only the wholesale energy portion while still billing Transmission and Distribution Utility (TDU) delivery charges (~4.5¢–5.5¢/kWh), whereas dedicated EV plans or flat 12-month contracts (~$0.14–$0.16/kWh all-in) keep daytime AC costs predictable year-round.
             </p>
           </div>
@@ -151,13 +151,13 @@ const texasFaqSchema = {
         <h3 class="text-lg font-black text-gray-950 mb-3">
           Texas Annual Fuel Savings: Tesla Model Y &amp; Ford F-150 Lightning vs. Gas (15,000 Miles/Year)
         </h3>
-        <p class="text-xs text-gray-600 mb-3 font-medium">
+        <p class="text-xs text-[#57534E] mb-3 font-medium">
           Figures below reflect 15,000 annual Texas highway and suburban miles at <strong>$0.16/kWh</strong> (including 10% Level 2 home charging loss) versus <strong>$3.10/gallon</strong> regular unleaded fuel.
         </p>
 
-        <div class="overflow-x-auto rounded-2xl border border-gray-200 mb-4">
+        <div class="overflow-x-auto rounded-xl border border-[#E7E5E4] mb-4">
           <table class="w-full text-left text-xs sm:text-sm text-gray-800">
-            <thead class="bg-gray-950 text-white uppercase text-[10px] tracking-wider">
+            <thead class="bg-[#1C1917] text-white uppercase text-[10px] tracking-wider">
               <tr>
                 <th class="py-3.5 px-4">Texas Vehicle Comparison</th>
                 <th class="py-3.5 px-3 text-center">Efficiency</th>
@@ -165,7 +165,7 @@ const texasFaqSchema = {
                 <th class="py-3.5 px-4 text-right">Annual Fuel / Power Cost</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 font-medium">
+            <tbody class="divide-y divide-[#E7E5E4] font-medium">
               <tr class="bg-emerald-50/50">
                 <td class="py-3.5 px-4 font-bold text-emerald-950">Tesla Model Y (Home @ $0.16/kWh, 10% loss)</td>
                 <td class="py-3.5 px-3 text-center font-bold">3.8 mi/kWh</td>
@@ -194,7 +194,7 @@ const texasFaqSchema = {
           </table>
         </div>
 
-        <p class="text-sm text-gray-700 leading-relaxed font-medium">
+        <p class="text-sm text-[#57534E] leading-relaxed font-medium">
           Even against $3.10/gallon Texas fuel, a typical 25–30 MPG gas car costs <strong>$1,550 to $1,860 annually</strong> for 15,000 miles of driving. Moving to a Model Y or Model 3 on a standard $0.16/kWh plan cuts annual fuel costs by nearly <strong>60%</strong>, while electric truck owners save roughly <strong>$1,326 every year</strong>—plus Texas drivers also skip annual emissions inspections in counties where EVs remain exempt from tailpipe testing.
         </p>
       </article>
@@ -203,47 +203,47 @@ const texasFaqSchema = {
       <StateCrossLinks currentState="TX" />
 
       <!-- Texas FAQ Section -->
-      <section class="mt-10 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-xs" aria-labelledby="tx-faq-heading">
+      <section class="mt-10 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]" aria-labelledby="tx-faq-heading">
         <h2 id="tx-faq-heading" class="text-xl sm:text-2xl font-black text-gray-950 mb-5">
           Texas EV Charging Frequently Asked Questions
         </h2>
         <div class="space-y-3">
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>How much does it cost to charge an electric car at home in Texas?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               At Texas's average all-in electricity rate of <strong>$0.16/kWh</strong>, a 75 kWh EV charge from 0–100% (83.33 kWh drawn from the wall with 10% charging loss) costs <strong>$13.33</strong>—or about <strong>4.6¢ per mile</strong> on a Tesla Model Y compared to 11.1¢/mile for a 28 MPG gas car at $3.10/gallon.
             </p>
           </details>
 
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>Are "Free Nights" electricity plans in Texas actually worth it for EV charging?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               Only if you shift heavy household appliances and pre-cool your home before peak daytime pricing kicks in. Free Nights plans often price daytime electricity at <strong>$0.22–$0.28/kWh</strong>. For moderate commuters (under 1,200 miles/month) running summer AC all afternoon, a straightforward fixed-rate ERCOT plan near $0.14–$0.16/kWh is frequently cheaper overall.
             </p>
           </details>
 
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>How much does a Ford F-150 Lightning cost to charge in Texas vs. a gas truck?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               Averaging 2.1 mi/kWh at $0.16/kWh with 10% charging loss, an F-150 Lightning costs roughly <strong>8.4 cents per mile</strong> ($1,257/year for 15,000 miles), saving over <strong>$1,326 per year</strong> compared to an 18 MPG gas pickup fueling at $3.10/gallon ($2,583/year).
             </p>
           </details>
 
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>Does Austin Energy or CPS Energy offer flat EV charging rates in Texas?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               Yes. Municipal utilities such as Austin Energy and San Antonio's CPS Energy operate outside deregulated ERCOT retail choice. Both offer predictable tiered residential billing alongside dedicated EV off-peak pilot incentives and low-cost public Level 2 charging programs.
             </p>
           </details>

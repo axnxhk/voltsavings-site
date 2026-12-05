@@ -8,60 +8,60 @@ const isMethodology = currentPath.startsWith('/methodology');
 const isContact = currentPath.startsWith('/contact');
 ---
 
-<header class="border-b border-gray-100 bg-white sticky top-0 z-50 shadow-xs" role="banner">
+<header class="border-b border-[#E7E5E4] bg-white/95 backdrop-blur-md sticky top-0 z-50" role="banner">
   <!-- Top Navigation Bar -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+  <div class="max-w-[1100px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
     
     <!-- Logo -->
     <div class="flex items-center gap-3">
-      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group" aria-label="VoltSavings Home">
-        <img src="/favicon-96x96.png?v=6" alt="VoltSavings Logo" class="w-10 h-10 sm:w-14 sm:h-14 group-hover:scale-105 transition-transform flex-shrink-0 drop-shadow-md" width="56" height="56" fetchpriority="high" decoding="async" />
+      <a href="/" class="flex items-center gap-2.5 group" aria-label="VoltSavings Home">
+        <img src="/favicon-96x96.png?v=6" alt="VoltSavings Logo" class="w-9 h-9 sm:w-10 sm:h-10 group-hover:scale-105 transition-transform flex-shrink-0" width="40" height="40" fetchpriority="high" decoding="async" />
         <div>
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <span class="text-lg sm:text-2xl font-black tracking-tight text-gray-950">VoltSavings</span>
-            <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">PRO</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg sm:text-xl font-black tracking-tight text-[#1C1917]">VoltSavings</span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold bg-[#F8F7F4] text-[#059669] border border-[#E7E5E4]">PRO</span>
           </div>
-          <p class="text-[10px] sm:text-xs text-gray-500 font-semibold hidden sm:block">Global Fuel vs EV Intelligence</p>
+          <p class="text-[10px] text-[#57534E] font-medium hidden sm:block">Global Fuel vs EV Intelligence</p>
         </div>
       </a>
     </div>
 
     <!-- Desktop Navigation (Visible on Tablet & Desktop) -->
-    <nav class="hidden md:flex items-center space-x-7 lg:space-x-8 text-sm font-bold text-gray-900" aria-label="Desktop Navigation">
+    <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-[#57534E]" aria-label="Desktop Navigation">
       <a 
         href="/" 
-        class={`py-2 transition-colors flex items-center gap-1.5 ${isCalculator ? 'text-emerald-600 font-black' : 'hover:text-emerald-600 text-gray-700'}`}
+        class={`py-2 transition-colors flex items-center gap-1.5 ${isCalculator ? 'text-[#059669] font-bold' : 'hover:text-[#1C1917] text-[#57534E]'}`}
         aria-current={isCalculator ? 'page' : undefined}
       >
-        Calculator {isCalculator && <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>}
+        Calculator {isCalculator && <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>}
       </a>
       <a 
         href="/blog" 
-        class={`py-2 transition-colors flex items-center gap-1.5 ${isBlog ? 'text-emerald-600 font-black' : 'hover:text-emerald-600 text-gray-700'}`}
+        class={`py-2 transition-colors flex items-center gap-1.5 ${isBlog ? 'text-[#059669] font-bold' : 'hover:text-[#1C1917] text-[#57534E]'}`}
         aria-current={isBlog ? 'page' : undefined}
       >
-        Blog {isBlog && <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>}
+        Blog {isBlog && <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>}
       </a>
       <a 
         href="/about" 
-        class={`py-2 transition-colors flex items-center gap-1.5 ${isAbout ? 'text-emerald-600 font-black' : 'hover:text-emerald-600 text-gray-700'}`}
+        class={`py-2 transition-colors flex items-center gap-1.5 ${isAbout ? 'text-[#059669] font-bold' : 'hover:text-[#1C1917] text-[#57534E]'}`}
         aria-current={isAbout ? 'page' : undefined}
       >
-        About Us {isAbout && <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>}
+        About Us {isAbout && <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>}
       </a>
       <a 
         href="/methodology" 
-        class={`py-2 transition-colors flex items-center gap-1.5 ${isMethodology ? 'text-emerald-600 font-black' : 'hover:text-emerald-600 text-gray-700'}`}
+        class={`py-2 transition-colors flex items-center gap-1.5 ${isMethodology ? 'text-[#059669] font-bold' : 'hover:text-[#1C1917] text-[#57534E]'}`}
         aria-current={isMethodology ? 'page' : undefined}
       >
-        Methodology {isMethodology && <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>}
+        Methodology {isMethodology && <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>}
       </a>
       <a 
         href="/contact" 
-        class={`py-2 transition-colors flex items-center gap-1.5 ${isContact ? 'text-emerald-600 font-black' : 'hover:text-emerald-600 text-gray-700'}`}
+        class={`py-2 transition-colors flex items-center gap-1.5 ${isContact ? 'text-[#059669] font-bold' : 'hover:text-[#1C1917] text-[#57534E]'}`}
         aria-current={isContact ? 'page' : undefined}
       >
-        Contact {isContact && <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>}
+        Contact {isContact && <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>}
       </a>
     </nav>
 
@@ -69,7 +69,7 @@ const isContact = currentPath.startsWith('/contact');
     <div class="flex items-center gap-2 sm:gap-3">
       <a 
         href="/#calculator-app" 
-        class="hidden sm:inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/25 transition-all"
+        class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold bg-[#059669] hover:bg-emerald-700 text-white shadow-xs transition-all"
       >
         Try Calculator
       </a>
@@ -80,7 +80,7 @@ const isContact = currentPath.startsWith('/contact');
         aria-label="Toggle Navigation Menu" 
         aria-expanded="false"
         id="mobileMenuBtn" 
-        class="md:hidden text-gray-800 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors"
+        class="md:hidden text-[#1C1917] p-2 min-w-[40px] min-h-[40px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#059669] rounded-xl border border-[#E7E5E4] hover:bg-[#F8F7F4] transition-colors"
       >
         <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
       </button>
@@ -88,7 +88,7 @@ const isContact = currentPath.startsWith('/contact');
   </div>
 
   <!-- Mobile Horizontal Pages Bar (ALWAYS VISIBLE in Header on Mobile!) -->
-  <nav class="md:hidden flex items-center justify-start px-3 py-1.5 border-t border-gray-100 bg-gray-50/90 overflow-x-auto no-scrollbar gap-1 text-[11px] font-bold" aria-label="Mobile Quick Navigation">
+  <nav class="md:hidden flex items-center justify-start px-3 py-1.5 border-t border-[#E7E5E4] bg-[#F8F7F4] overflow-x-auto no-scrollbar gap-1 text-[11px] font-bold" aria-label="Mobile Quick Navigation">
     <a 
       href="/" 
       class={`px-2.5 py-1.5 rounded-lg whitespace-nowrap transition-all flex items-center gap-1 ${isCalculator ? 'bg-emerald-600 text-white shadow-xs font-black' : 'text-gray-700 hover:text-emerald-700 hover:bg-white'}`}

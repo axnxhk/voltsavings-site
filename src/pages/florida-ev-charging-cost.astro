@@ -85,7 +85,7 @@ const floridaFaqSchema = {
       ]} />
 
       <!-- Compact State Landing Header -->
-      <header class="mb-5 bg-gradient-to-br from-emerald-50/90 via-white to-cyan-50/50 border border-gray-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+      <header class="mb-5 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <div class="flex flex-wrap items-center gap-2 mb-2.5">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black uppercase tracking-wider">
             <span>🇺🇸 Florida Calibration</span>
@@ -99,13 +99,10 @@ const floridaFaqSchema = {
         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-tight mb-2">
           Florida EV Charging Cost Calculator (2026–2027 FPL &amp; Duke Energy Rates)
         </h1>
-        <p class="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed max-w-3xl">
+        <p class="text-xs sm:text-sm text-[#57534E] font-medium leading-relaxed max-w-3xl">
           Pre-loaded in <strong>US ($/Gallon)</strong> mode with Florida's average electricity rate (<strong>$0.15/kWh</strong>) and regular gasoline benchmark (<strong>$3.40/gallon</strong>). Adjust efficiency below to test FPL, Duke Energy, TECO, or summer AC driving conditions.
         </p>
       </header>
-
-      <!-- Top Responsive Banner Ad -->
-      <AdBannerResponsive />
 
       <!-- Interactive Calculator (Pre-loaded with Florida Defaults) -->
       <Calculator
@@ -115,17 +112,20 @@ const floridaFaqSchema = {
         stateName="Florida"
       />
 
+      <!-- Responsive Banner Ad (Below Calculator) -->
+      <AdBannerResponsive />
+
       <!-- Florida-Specific Utility & Climate Efficiency Guide -->
-      <article class="mt-10 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-xs">
+      <article class="mt-10 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
         <h2 class="text-xl sm:text-2xl font-black text-gray-950 mb-4 tracking-tight">
           Florida Home EV Charging Guide: FPL Evolution Home, Duke Energy &amp; TECO
         </h2>
 
-        <p class="text-sm text-gray-700 leading-relaxed mb-4 font-medium">
+        <p class="text-sm text-[#57534E] leading-relaxed mb-4 font-medium">
           Florida consistently ranks among the top US states for electric vehicle sales, powered by mild winters and competitive residential electricity averaging roughly <strong>$0.15 per kWh</strong> across Florida Power &amp; Light (FPL), Duke Energy Florida, and Tampa Electric (TECO). Against Florida gasoline prices near <strong>$3.40 per gallon</strong>, charging an EV in your garage costs less than one-third as much per mile as pumping regular unleaded.
         </p>
 
-        <p class="text-sm text-gray-700 leading-relaxed mb-6 font-medium">
+        <p class="text-sm text-[#57534E] leading-relaxed mb-6 font-medium">
           What makes Florida unique for EV owners is the availability of utility-backed <strong>off-peak charging subscriptions and monthly bill credits</strong>—plus the year-round impact of subtropical summer air conditioning on real-world battery efficiency.
         </p>
 
@@ -137,14 +137,14 @@ const floridaFaqSchema = {
           <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
             <strong class="text-sm font-black text-gray-950 block mb-1">FPL Evolution Home (Unlimited Off-Peak)</strong>
             <span class="text-xs font-black text-emerald-700 block mb-1.5">Flat ~$31–$38/mo Subscription</span>
-            <p class="text-xs text-gray-600 leading-relaxed">
+            <p class="text-xs text-[#57534E] leading-relaxed">
               FPL customers can enroll in a flat monthly fee covering unlimited overnight and weekend off-peak charging (plus optional hardware installation). High-mileage drivers covering 1,200+ miles/month pay an effective rate under <strong>$0.10/kWh</strong>.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
             <strong class="text-sm font-black text-gray-950 block mb-1">Duke Energy Florida Off-Peak Credit</strong>
             <span class="text-xs font-black text-emerald-700 block mb-1.5">$10/mo Bill Credit + ~$0.15/kWh Rate</span>
-            <p class="text-xs text-gray-600 leading-relaxed">
+            <p class="text-xs text-[#57534E] leading-relaxed">
               Duke Energy Florida awards a $10 monthly credit when your smart Level 2 charger completes at least 85% of sessions between 9:00 PM and 6:00 AM on weekdays or anytime on weekends—effectively trimming monthly charging costs by 20%–25%.
             </p>
           </div>
@@ -154,20 +154,20 @@ const floridaFaqSchema = {
           How Florida Summer Heat &amp; Cabin AC Affect EV Efficiency (mi/kWh)
         </h3>
 
-        <p class="text-sm text-gray-700 leading-relaxed mb-6 font-medium">
+        <p class="text-sm text-[#57534E] leading-relaxed mb-6 font-medium">
           Unlike northern states that experience harsh winter range drops, Florida EVs lose modest efficiency during intense June–September heatwaves when cabin air conditioning and battery liquid cooling loops run continuously in 95°F humidity. Expect real-world efficiency on an electric crossover to dip roughly <strong>8% to 12%</strong>—from ~3.8 miles/kWh in mild 72°F weather down to ~3.4 miles/kWh in stop-and-go Miami, Orlando, or Tampa traffic. To keep battery cooling demand low, pre-cool your cabin for 10 minutes via your app while still plugged into your home charger, and schedule charging overnight after garage ambient temperatures settle.
         </p>
 
         <h3 class="text-lg font-black text-gray-950 mb-3">
           Florida Charging Cost Comparison (1,250 Miles/Month @ 3.6 mi/kWh)
         </h3>
-        <p class="text-xs text-gray-600 mb-3 font-medium">
+        <p class="text-xs text-[#57534E] mb-3 font-medium">
           Based on 15,000 miles/year (1,250 miles/month) at Florida summer-adjusted efficiency (3.6 mi/kWh) with 10% Level 2 home charging loss (<strong>385.8 kWh/month</strong> from the wall) vs. a 28 MPG gas car at $3.40/gallon.
         </p>
 
-        <div class="overflow-x-auto rounded-2xl border border-gray-200 mb-4">
+        <div class="overflow-x-auto rounded-xl border border-[#E7E5E4] mb-4">
           <table class="w-full text-left text-xs sm:text-sm text-gray-800">
-            <thead class="bg-gray-950 text-white uppercase text-[10px] tracking-wider">
+            <thead class="bg-[#1C1917] text-white uppercase text-[10px] tracking-wider">
               <tr>
                 <th class="py-3.5 px-4">Florida Charging / Fuel Option</th>
                 <th class="py-3.5 px-3 text-center">Monthly Energy / Rate</th>
@@ -175,7 +175,7 @@ const floridaFaqSchema = {
                 <th class="py-3.5 px-4 text-right">Annual Fuel Cost</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 font-medium">
+            <tbody class="divide-y divide-[#E7E5E4] font-medium">
               <tr class="bg-emerald-50/50">
                 <td class="py-3.5 px-4 font-bold text-emerald-950">FPL Evolution Home (Unlimited Off-Peak, Own Charger)</td>
                 <td class="py-3.5 px-3 text-center font-bold text-emerald-700">$31/mo Flat</td>
@@ -209,47 +209,47 @@ const floridaFaqSchema = {
       <StateCrossLinks currentState="FL" />
 
       <!-- Florida FAQ Section -->
-      <section class="mt-10 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-xs" aria-labelledby="fl-faq-heading">
+      <section class="mt-10 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]" aria-labelledby="fl-faq-heading">
         <h2 id="fl-faq-heading" class="text-xl sm:text-2xl font-black text-gray-950 mb-5">
           Florida EV Charging Frequently Asked Questions
         </h2>
         <div class="space-y-3">
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>How much does it cost to charge an EV at home in Florida?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               At Florida's residential average of <strong>$0.15/kWh</strong>, a full 60 kWh EV home charge (drawing 66.67 kWh from the wall with 10% charging loss) costs just <strong>$10.00</strong>—roughly <strong>4.6 cents per mile</strong> versus 12.1 cents per mile for a 28 MPG gas car paying $3.40/gallon.
             </p>
           </details>
 
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>How does the FPL Evolution Home EV charging program work?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               FPL Evolution Home provides unlimited off-peak weekday overnight and weekend EV charging for a flat monthly fee (~$31–$38/month). Drivers commuting 1,000+ miles per month often cut their effective electricity rate below $0.10/kWh.
             </p>
           </details>
 
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>Does Duke Energy Florida offer an off-peak EV charging credit?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               Yes. Duke Energy Florida offers a <strong>$10 monthly bill credit</strong> for customers who complete at least 85% of home Level 2 charging sessions during off-peak nights (9 PM – 6 AM) and weekends.
             </p>
           </details>
 
-          <details class="group bg-gray-50/70 border border-gray-200 rounded-2xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-emerald-400 transition-colors">
+          <details class="group bg-[#F8F7F4] border border-[#E7E5E4] rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer hover:border-[#059669] transition-colors">
             <summary class="flex justify-between items-center text-sm font-black text-gray-950">
               <span>How does Florida summer heat and heavy AC use affect EV miles per kWh?</span>
               <span class="text-emerald-600 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
             </summary>
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 font-medium">
+            <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-3 font-medium">
               Heavy summer air conditioning in 95°F humidity trims real-world EV efficiency by roughly <strong>8% to 12%</strong> (for example, from 3.8 mi/kWh down to ~3.4–3.5 mi/kWh). Pre-cooling the cabin while still plugged in minimizes battery drain on short commutes.
             </p>
           </details>
